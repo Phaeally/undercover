@@ -1,12 +1,200 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Undercover</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undercover</title>
+<style>
+:root{--bg:#1f2a44;--card:#fff;--ink:#1f2a44;--hot:#ffcf33;--soft:#e8ebf3}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:460px;margin:auto;padding:16px}
+h1{color:var(--hot);font-size:2.4rem;margin:8px 0}
+section{background:var(--card);border-radius:12px;padding:16px;margin-bottom:12px}
+input,select,textarea,button{font:inherit;box-sizing:border-box;width:100%;padding:10px;margin:4px 0;border-radius:8px;border:2px solid var(--soft)}
+button{background:var(--hot);border-color:var(--hot);color:var(--ink);font-weight:700;cursor:pointer}
+.word{font-size:2rem;font-weight:800;text-align:center;background:var(--soft);border-radius:8px;padding:20px}
+li.out{opacity:.5;text-decoration:line-through}
+</style>
 </head>
 <body>
-  <h1>Undercover</h1>
-  <p>incroyable ce site</p>
+<main>
+<h1>Undercover</h1>
+<div id="app"><section>Chargement…</section></div>
+</main>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInAnonymously,setPersistence,browserSessionPersistence} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getDatabase,ref,set,get,update,onValue} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAEqiFHkI02Utw2Mq_vNCklNWw3mUNycQE",
+  authDomain: "undercover-3a789.firebaseapp.com",
+  databaseURL: "https://undercover-3a789-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "undercover-3a789",
+  storageBucket: "undercover-3a789.firebasestorage.app",
+  messagingSenderId: "313524556965",
+  appId: "1:313524556965:web:2f0a66d46a4624b8f0294c"
+};
+
+const $ = id => document.getElementById(id);
+const app = $("app");
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const shuffle = a => { for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+let db, uid, code, data = {}, stops = [];
+
+const path = p => ref(db, `rooms/${code}${p ? "/"+p : ""}`);
+const save = obj => update(path(), obj).catch(e => alert("Erreur : " + e.message));
+
+try {
+  const fb = initializeApp(firebaseConfig), auth = getAuth(fb);
+  db = getDatabase(fb);
+  await setPersistence(auth, browserSessionPersistence);
+  uid = (await signInAnonymously(auth)).user.uid;
+  code = sessionStorage.getItem("code");
+  code ? listen() : home();
+} catch (e) {
+  app.innerHTML = `<section>Firebase n’est pas encore configuré.<br><small>${esc(e.message)}</small></section>`;
+}
+
+function home(){
+  app.innerHTML = `<section>
+    <input id="name" maxlength="20" placeholder="Ton pseudo">
+    <button id="create">Créer un salon</button>
+    <input id="code" maxlength="5" placeholder="Code du salon">
+    <button id="join">Rejoindre</button></section>`;
+  $("create").onclick = () => enter(true);
+  $("join").onclick = () => enter(false);
+}
+
+async function enter(creating){
+  const name = $("name").value.trim();
+  if (!name) return alert("Choisis un pseudo.");
+  code = creating ? Math.random().toString(36).slice(2,7).toUpperCase() : $("code").value.trim().toUpperCase();
+  if (!/^[A-Z0-9]{5}$/.test(code)) return alert("Le code fait 5 caractères.");
+  try {
+    if (creating) {
+      await set(path("host"), uid);
+      await set(path("state"), {phase:"lobby"});
+    } else if (!(await get(path("host"))).exists()) return alert("Salon introuvable.");
+    await update(path("players/"+uid), {name});
+    sessionStorage.setItem("code", code);
+    listen();
+  } catch (e) { alert("Erreur : " + e.message); }
+}
+
+function listen(){
+  stops.forEach(s => s()); data = {};
+  stops = ["host","state","players","votes","guess","secret/"+uid].map(p =>
+    onValue(path(p), snap => { data[p.split("/")[0]] = snap.val(); render(); }));
+}
+
+function render(){
+  const {host, state, players, votes={}, secret} = data;
+  if (!state || !players) return;
+  // on garde la saisie en cours quand l'écran se redessine
+  const kept = [...app.querySelectorAll("[id]")].filter(e => e.matches("input,select,textarea")).map(e => [e.id, e.value]);
+  const isHost = host === uid, me = players[uid] || {}, v = votes || {};
+  const all = Object.entries(players);
+  const ids = state.order || all.map(([id]) => id);
+  const list = ids.filter(id => players[id]).map(id => {
+    const p = players[id], out = state.phase !== "lobby" && !p.alive;
+    return `<li class="${out?"out":""}">${esc(p.name)}${p.role ? " : "+p.role : ""}${v[id] ? " (a voté)" : ""}</li>`;
+  }).join("");
+  let h = `<section>Salon <b>${code}</b></section>`;
+  if (state.msg) h += `<section>${esc(state.msg)}</section>`;
+  if (state.phase !== "lobby" && state.phase !== "end" && me.alive !== undefined)
+    h += `<section><div class="word">${secret?.word ? esc(secret.word) : "Tu es Mr. White"}</div></section>`;
+  h += `<section>Joueurs (dans l’ordre de parole)<ol>${list}</ol></section>`;
+
+  if (state.phase === "lobby" || state.phase === "end") {
+    if (isHost) {
+      h += `<section>Paires de mots, une par ligne
+        <textarea id="pairs" rows="6">${esc(localStorage.getItem("pairs") || "chat;tigre\nplage;piscine\ncafé;thé")}</textarea>
+        Undercovers <select id="nu"><option>1</option><option>2</option><option>3</option></select>
+        Mr. White <select id="nw"><option>0</option><option>1</option></select>
+        <button id="start">Lancer la partie</button></section>`;
+    } else h += `<section>En attente de l’hôte…</section>`;
+  } else if (state.phase === "vote") {
+    if (me.alive) h += `<section>Après les indices, vote pour éliminer quelqu’un
+      ${all.filter(([id,p]) => p.alive && id !== uid).map(([id,p]) =>
+        `<button data-vote="${id}">${v[uid]===id?"✓ ":""}${esc(p.name)}</button>`).join("")}</section>`;
+    if (isHost) h += `<section><button id="count">Compter les votes</button></section>`;
+  } else if (state.phase === "white") {
+    if (state.white === uid) h += `<section>Devine le mot des civils
+      <input id="guess"><button id="send">Proposer</button></section>`;
+    if (isHost && data.guess) h += `<section><button id="check">Valider la réponse de Mr. White</button></section>`;
+  }
+  if (isHost && state.phase !== "lobby") h += `<section><button id="reset">Retour au salon</button></section>`;
+  h += `<section><button id="leave">Quitter</button></section>`;
+  app.innerHTML = h;
+  kept.forEach(([id,val]) => { if ($(id)) $(id).value = val; });
+
+  const on = (id, fn) => { if ($(id)) $(id).onclick = fn; };
+  on("start", start);
+  on("count", count);
+  on("check", check);
+  on("send", () => save({guess: $("guess").value.trim()}));
+  on("reset", () => save({"state":{phase:"lobby"}, votes:null, guess:null}));
+  on("leave", () => { sessionStorage.removeItem("code"); location.reload(); });
+  app.querySelectorAll("[data-vote]").forEach(b => b.onclick = () => save({["votes/"+uid]: b.dataset.vote}));
+}
+
+function start(){
+  const text = $("pairs").value;
+  localStorage.setItem("pairs", text);
+  const pairs = text.split("\n").map(l => l.split(";").map(w => w.trim())).filter(p => p.length === 2 && p[0] && p[1]);
+  const ids = shuffle(Object.keys(data.players));
+  const nu = +$("nu").value, nw = +$("nw").value;
+  if (!pairs.length) return alert("Ajoute au moins une paire : mot1;mot2");
+  if (ids.length < 3 || ids.length - nu - nw <= nu + nw) return alert("Pas assez de joueurs : les civils doivent être majoritaires.");
+  const [civil, under] = shuffle([...pairs[Math.floor(Math.random()*pairs.length)]]);
+  const roles = {}, changes = {votes:null, guess:null};
+  ids.forEach((id,i) => roles[id] = i < nu ? "Undercover" : i < nu+nw ? "Mr. White" : "Civil");
+  ids.forEach(id => {
+    changes["secret/"+id] = {word: roles[id]==="Civil" ? civil : roles[id]==="Undercover" ? under : ""};
+    changes[`players/${id}/alive`] = true;
+    changes[`players/${id}/role`] = null;
+  });
+  const order = shuffle([...ids]);
+  while (roles[order[0]] === "Mr. White") order.push(order.shift());
+  changes.hostData = {roles, civil, under};
+  changes.state = {phase:"vote", order};
+  save(changes);
+}
+
+// Fin de partie, ou tour suivant
+function next(h, alive, msg){
+  const bad = alive.filter(id => h.roles[id] !== "Civil").length;
+  const winner = bad === 0 ? "Les civils gagnent !" : alive.length - bad <= 1 ? "Les imposteurs gagnent !" : "";
+  const changes = {votes:null, guess:null,
+    "state/phase": winner ? "end" : "vote",
+    "state/msg": winner ? `${msg} ${winner} Mots : ${h.civil} / ${h.under}` : msg};
+  if (winner) Object.keys(h.roles).forEach(id => { if (data.players[id]) changes[`players/${id}/role`] = h.roles[id]; });
+  return changes;
+}
+const living = () => Object.keys(data.players).filter(id => data.players[id].alive);
+
+async function count(){
+  const h = (await get(path("hostData"))).val(), tally = {};
+  Object.values(data.votes || {}).forEach(t => tally[t] = (tally[t]||0)+1);
+  const top = Math.max(0, ...Object.values(tally));
+  const out = Object.keys(tally).filter(id => tally[id] === top);
+  if (out.length !== 1) return save({votes:null, "state/msg":"Égalité ou aucun vote : on revote."});
+  const id = out[0], msg = `${data.players[id].name} est éliminé : ${h.roles[id]}.`;
+  const base = {[`players/${id}/alive`]:false, [`players/${id}/role`]:h.roles[id]};
+  if (h.roles[id] === "Mr. White")
+    return save({...base, votes:null, "state/phase":"white", "state/white":id, "state/msg":msg});
+  save({...base, ...next(h, living().filter(x => x !== id), msg)});
+}
+
+async function check(){
+  const h = (await get(path("hostData"))).val();
+  const norm = s => s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+  if (norm(data.guess) === norm(h.civil))
+    return save({"state/phase":"end", "state/msg":`Mr. White a trouvé « ${h.civil} » et gagne !`, guess:null});
+  save(next(h, living(), `Mr. White a proposé « ${data.guess} » : raté.`));
+}
+</script>
 </body>
 </html>
