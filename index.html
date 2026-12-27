@@ -358,7 +358,6 @@
     color: rgba(0, 0, 0, 0.62);
   }
   .flip { animation: flip 0.4s both; }
-  .flip { animation: flip 0.4s both; }
   @keyframes flip { from { transform: perspective(700px) rotateY(90deg); } to { transform: perspective(700px) rotateY(0); } }
 
   details summary {
@@ -441,7 +440,14 @@ const app = document.getElementById("app"), $ = id => document.getElementById(id
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const shuffle = a => { for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 
-let db, uid, code, data = {}, stops = [], isHost = false, last = "", choice = null, lastPhaseSeen = null, busy = false;
+let db, uid, pid, code, data = {}, stops = [], isHost = false, last = "", choice = null, lastPhaseSeen = null, busy = false;
+const makePid = () => "p_" + (crypto.randomUUID ? crypto.randomUUID().slice(0, 8) : Math.random().toString(36).slice(2, 10));
+const getOrCreatePid = roomCode => {
+  const key = `uc-pid-${roomCode}`;
+  let id = localStorage.getItem(key);
+  if (!id) { id = makePid(); localStorage.setItem(key, id); }
+  return id;
+};
 let lobbyTab = "game"; // "game" | "cats"
 let basePairs = [...FALLBACK_BASE_PAIRS];
 let customPairs = loadCustomPairs();
@@ -525,9 +531,11 @@ try {
   const savedCode = sessionStorage.getItem("code");
 
   if (urlRoom && /^[A-Z0-9]{5}$/.test(urlRoom) && savedCode !== urlRoom) {
+    pid = getOrCreatePid(urlRoom);
     home(urlRoom);
   } else if (savedCode) {
     code = savedCode;
+    pid = getOrCreatePid(code);
     await listen();
   } else {
     home("");
@@ -560,9 +568,10 @@ async function enter(creating){
   code = creating ? Math.random().toString(36).slice(2,7).toUpperCase() : $("code").value.trim().toUpperCase();
   if (!/^[A-Z0-9]{5}$/.test(code)) return alert("Le code fait 5 caractères.");
   try {
-    if (creating) { await set(path("host"), uid); await set(path("state"), {phase:"lobby"}); }
+    pid = getOrCreatePid(code);
+    if (creating) { await set(path("host"), pid); await set(path("state"), {phase:"lobby"}); }
     else if (!(await get(path("host"))).exists()) return alert("Salon introuvable.");
-    await set(path("players/"+uid), {name: pseudo});
+    await update(path("players/" + pid), { name: pseudo, uid, online: true, lastSeen: Date.now() });
     sessionStorage.setItem("code", code);
     const u = new URL(window.location.href);
     u.searchParams.set("room", code);
@@ -572,7 +581,11 @@ async function enter(creating){
 }
 
 async function listen(){
-  isHost = (await get(path("host"))).val() === uid;
+  stops.forEach(stop => stop());
+  stops = [];
+  const hostVal = (await get(path("host"))).val();
+  isHost = hostVal === pid || hostVal === uid;
+  if (hostVal === uid) await set(path("host"), pid);
   const keys = ["state","players","cards","picked","ready","voted","guess"];
   if (isHost) keys.push("votes");
   stops = keys.map(k => onValue(path(k), s => { data[k] = s.val(); render(); }));
@@ -613,7 +626,7 @@ function renderCategoriesTab() {
         <strong>Base officielle (words.json)</strong>
         <span class="cat-count">${basePairs.length} paires</span>
       </div>
-      ${renderList("base", baseGroups)}
+      ${renderList("base", baseGroups, "Aucune paire chargée depuis words.json.")}
     </div>
 
     <div class="source-box">
@@ -622,7 +635,7 @@ function renderCategoriesTab() {
         <button type="button" class="alt sm" id="clearCustomJson" ${customPairs.length ? "" : "disabled"}>Vider</button>
       </div>
       <input type="file" id="jsonImport" accept=".json,application/json">
-      ${renderList("custom", customGroups)}
+      ${renderList("custom", customGroups, "Aucune paire dans ce JSON.")}
     </div>
   `;
 }
@@ -638,8 +651,8 @@ function render(){
   }
 
   const picked = data.picked || {}, ready = data.ready || {}, voted = data.voted || {};
-  const playing = s.ids?.includes(uid), up = playing && !s.out?.[uid];
-  const mine = picked[uid];
+  const playing = s.ids?.includes(pid), up = playing && !s.out?.[pid];
+  const mine = picked[pid];
   if (mine && data.wordKey !== s.game + mine) {
     data.wordKey = s.game + mine; data.word = undefined;
     get(path("deck/"+mine)).then(x => { data.word = x.val(); render(); });
@@ -676,7 +689,7 @@ function render(){
   } else if (s.phase === "draw") {
     if (!mine) h = `<h2>Choisis un dossier</h2><div class="grid">${s.ids.map((_,i) => "c"+i)
       .filter(c => !data.cards?.[c]).map(c => `<button class="card" data-card="${c}">?</button>`).join("")}</div>`;
-    else if (!ready[uid]) h = `<h2>Ton mot secret</h2>${wordCardHtml}<button id="seen">J’ai mémorisé</button>`;
+    else if (!ready[pid]) h = `<h2>Ton mot secret</h2>${wordCardHtml}<button id="seen">J’ai mémorisé</button>`;
     else h = `<h2>En attente des agents</h2><ul>${s.ids.map(id =>
       `<li><span>${name(id)}</span><span>${ready[id] ? "PRÊT" : "EN COURS"}</span></li>`).join("")}</ul>`;
   } else if (s.phase === "words") {
@@ -688,7 +701,7 @@ function render(){
     if (choice && !aliveIds.includes(choice)) choice = null;
     const n = aliveIds.filter(id => voted[id]).length;
     h = `<h2>Qui éliminer ?</h2><p class="sub-meta">${n} / ${aliveIds.length} votes enregistrés</p>`;
-    if (up && !voted[uid]) h += aliveIds.filter(id => id !== uid).map(id =>
+    if (up && !voted[pid]) h += aliveIds.filter(id => id !== pid).map(id =>
       `<button class="alt ${choice===id?"sel":""}" data-choice="${id}">${name(id)}</button>`).join("")
       + `<button id="confirm" ${choice?"":"disabled"}>Confirmer mon vote</button>`;
     else h += `<p class="wait">${up ? "Ton vote est enregistré." : "Tu es éliminé.e, tu ne votes plus."}</p>`;
@@ -699,7 +712,7 @@ function render(){
       + host(`<button id="next">Continuer</button>`);
   } else if (s.phase === "reveal") {
     h = `<h2 class="flip">${name(s.eliminated)} ${s.role === "Civil" ? "n’était pas un imposteur" : "était un imposteur : "+s.role}</h2>`;
-    if (s.role === "Mr. White" && s.eliminated === uid) h += `<input id="guess" placeholder="Le mot des civils ?"><button id="send">Proposer</button>`;
+    if (s.role === "Mr. White" && s.eliminated === pid) h += `<input id="guess" placeholder="Le mot des civils ?"><button id="send">Proposer</button>`;
     if (s.role === "Mr. White" && data.guess) h += `<p>Proposition : ${esc(data.guess)}</p>`;
     h += host(`<button id="after">Continuer</button>`);
   } else if (s.phase === "end") {
@@ -744,6 +757,7 @@ function render(){
     if (s.phase === "draw" && s.ids.every(id => ready[id])) toWords();
     if (s.phase === "vote" && alive().length > 0 && alive().every(id => voted[id] && data.votes?.[id] !== undefined)) count();
   }
+}
 
 function bind(){
   const on = (i, fn) => { if ($(i)) $(i).onclick = fn; };
@@ -781,19 +795,24 @@ function bind(){
   });
 
   app.querySelectorAll("[data-card]").forEach(b => b.onclick = () =>
-    update(ref(db, `rooms/${code}`), {["cards/"+b.dataset.card]:uid, ["picked/"+uid]:b.dataset.card})
+    update(ref(db, `rooms/${code}`), {["cards/"+b.dataset.card]:pid, ["picked/"+pid]:b.dataset.card})
       .catch(() => alert("Carte déjà prise, choisis-en une autre.")));
   app.querySelectorAll("[data-choice]").forEach(b => b.onclick = () => { choice = b.dataset.choice; last = ""; render(); });
   on("start", start);
-  on("seen", () => save({["ready/"+uid]:true}));
+  on("seen", () => save({["ready/"+pid]:true}));
   on("tovote", () => { choice = null; save(resetRoundVotes({ "state/phase": "vote" })); });
-  on("confirm", () => save({["votes/"+uid]:choice, ["voted/"+uid]:true}));
+  on("confirm", () => save({["votes/"+pid]:choice, ["voted/"+pid]:true}));
   on("force", count);
   on("next", next);
   on("send", () => save({guess: $("guess").value.trim()}));
   on("after", after);
   on("replay", () => save({state:{phase:"lobby"}, ...wipe}));
-  on("leave", async () => { stops.forEach(x => x()); await set(path("players/"+uid), null); sessionStorage.removeItem("code"); location.reload(); });
+  on("leave", async () => {
+    stops.forEach(x => x());
+    await update(path("players/" + pid), { online: false, lastSeen: Date.now() });
+    sessionStorage.removeItem("code");
+    location.reload();
+  });
 }
 const wipe = {
   cards: null, picked: null, ready: null, voted: null,
