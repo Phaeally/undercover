@@ -4,29 +4,41 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Undercover</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#14332e;--panel:#1d453e;--ink:#f7f3e8;--gold:#f2c14e;--red:#e5484d}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif;text-align:center}
-main{max-width:640px;margin:auto;padding:24px 16px}
-h1{font-size:2.6rem;font-weight:800;margin:0 0 16px}h2{font-size:1.7rem}
-input,select,textarea,button{font:inherit;box-sizing:border-box;border-radius:12px;padding:12px 16px;margin:6px 0;border:1px solid #ffffff33;background:var(--panel);color:var(--ink)}
-input,textarea{width:100%}
-button{cursor:pointer;background:var(--gold);color:#14332e;border:0;font-weight:600;width:100%}
-button.alt{background:transparent;color:var(--ink);border:1px solid #ffffff44}
-button.sel{outline:3px solid var(--ink)}
+:root{--ink:#f5f3ff;--mut:#b7b0d6;--a:#8b5cf6;--b:#ec4899;--c:#22d3ee;--glass:#ffffff12;--line:#ffffff26}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:#0c0820;color:var(--ink);font:16px/1.5 "Outfit",system-ui,sans-serif;text-align:center}
+body::before{content:"";position:fixed;inset:-30%;z-index:-1;background:radial-gradient(circle at 25% 30%,#7c3aed88,transparent 35%),radial-gradient(circle at 75% 25%,#db277766,transparent 32%),radial-gradient(circle at 55% 80%,#0891b266,transparent 38%);animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(8%,-6%) rotate(12deg)}}
+main{max-width:640px;min-height:100dvh;margin:auto;padding:24px 16px 0;display:flex;flex-direction:column}
+#app{flex:1;display:flex;flex-direction:column}
+h1{font:800 clamp(2.6rem,11vw,4.2rem)/1.1 "Unbounded",sans-serif;margin:0 0 20px;font-size:clamp(2rem,9vw,3.6rem);background:linear-gradient(90deg,var(--c),var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-weight:800;font-size:1.7rem}
+input,select,textarea,button{font:inherit;border-radius:16px;padding:14px 18px;margin:6px 0;border:1px solid var(--line);background:var(--glass);color:var(--ink);backdrop-filter:blur(14px)}
+option{color:#000}input,textarea{width:100%}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+button{width:100%;cursor:pointer;font-weight:800;border:0;background:linear-gradient(100deg,var(--a),var(--b));box-shadow:0 8px 28px #a855f755;transition:transform .15s,filter .15s}
+button:hover{transform:translateY(-2px);filter:brightness(1.12)}
+button:disabled{opacity:.4;cursor:default}
+button.alt{background:var(--glass);border:1px solid var(--line);box-shadow:none}
+button.sel{background:#22d3ee33;border-color:var(--c);box-shadow:0 0 24px #22d3ee66}
 ul,ol{padding:0;list-style:none}
-li{background:var(--panel);border-radius:12px;padding:10px 16px;margin:8px 0;display:flex;justify-content:space-between}
-li.out{opacity:.45;text-decoration:line-through}li.top{background:var(--red);font-size:1.3rem;font-weight:800}
-.grid{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-.card{width:110px;height:160px;margin:0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;overflow-wrap:anywhere;background:var(--ink);color:#14332e;border:4px solid var(--gold);font-weight:800;font-size:1.1rem}
-button.card{background:repeating-linear-gradient(45deg,#c9483f 0 10px,#b33c34 10px 20px);color:var(--ink);font-size:3rem;transition:transform .15s}
-button.card:hover{transform:translateY(-8px)}
-.big{width:220px;height:310px;font-size:2rem;margin:16px auto;animation:flip .7s both}
-.card.bad{background:var(--red);color:#fff}
+li{display:flex;justify-content:space-between;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin:8px 0;backdrop-filter:blur(14px);font-weight:600}
+li.out{opacity:.4;text-decoration:line-through}
+li.top{background:linear-gradient(100deg,#e11d48,#f97316);font-size:1.35rem;font-weight:800;box-shadow:0 0 36px #f43f5e88}
+.code{font:800 2.4rem "Unbounded",sans-serif;letter-spacing:.2em;color:var(--c);text-shadow:0 0 24px #22d3ee99}
+.grid{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.card{width:112px;height:164px;margin:0;padding:8px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-wrap:anywhere;font-weight:800;font-size:1.15rem;background:linear-gradient(160deg,#fff,#e9e3ff);color:#1e1147;border:3px solid var(--c);box-shadow:0 14px 34px #0008}
+button.card{color:#fff;font-size:3.2rem;border:2px solid #fff6;background:radial-gradient(circle,#fff3 0 26%,transparent 27%),linear-gradient(145deg,#4c1d95,#a21caf 55%,#0e7490)}
+button.card:hover{transform:translateY(-10px) rotate(-3deg);box-shadow:0 0 36px #c084fcaa}
+.big{width:230px;height:320px;font-size:2.1rem;margin:16px auto;box-shadow:0 0 60px #22d3ee88;animation:flip .7s both}
+.card.bad{background:linear-gradient(160deg,#fb7185,#be123c);color:#fff;border-color:#fecdd3;box-shadow:0 0 36px #f43f5ecc}
 .flip{animation:flip .5s both}
-@keyframes flip{from{transform:rotateY(90deg)}to{transform:rotateY(0)}}
-.code{font-size:2.4rem;font-weight:800;letter-spacing:.2em;color:var(--gold)}
+@keyframes flip{from{transform:perspective(700px) rotateY(90deg)}to{transform:perspective(700px) rotateY(0)}}
+.dock{margin-top:auto;position:sticky;bottom:0;padding:16px 0 calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#0c0820 35%)}
+.wait{color:var(--mut);margin:8px}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -92,7 +104,7 @@ async function listen(){
 
 const name = id => esc(data.players?.[id]?.name || "Parti");
 const alive = () => data.state.ids.filter(id => !data.state.out?.[id]);
-const host = html => isHost ? html : `<p>En attente de l’hôte…</p>`;
+const host = html => isHost ? html : `<p class="wait">En attente de l’hôte…</p>`;
 
 function render(){
   const s = data.state, players = data.players;
@@ -157,6 +169,10 @@ function render(){
     const kept = ["pairs","nu","nw","guess"].map(i => [i, $(i)?.value]);
     app.innerHTML = last = h;
     kept.forEach(([i,v]) => { if ($(i) && v !== undefined) $(i).value = v; });
+    // boutons et messages regroupés en bas de page
+    const dock = document.createElement("div"); dock.className = "dock";
+    dock.append(...app.querySelectorAll(".wait,#start,#tovote,#force,#next,#after,#replay,#leave"));
+    app.append(dock);
     bind();
   }
   // l'hôte fait avancer la partie quand tout le monde a répondu
