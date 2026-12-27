@@ -147,17 +147,6 @@
     margin: 10px 0 14px;
   }
 
-  h3 {
-    font: 800 0.85rem/1.2 "Space Grotesk", system-ui, sans-serif;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin: 16px 0 8px;
-    text-align: left;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
   label {
     display: flex;
     align-items: center;
@@ -408,10 +397,9 @@
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,signInAnonymously,setPersistence,browserSessionPersistence} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getAuth,signInAnonymously,setPersistence,browserLocalPersistence} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getDatabase,ref,set,get,update,onValue} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-// Thème (Sombre par défaut + switch Papier)
 const themeBtn = document.getElementById("themeToggle");
 const themeMeta = document.getElementById("theme-color-meta");
 const applyTheme = t => {
@@ -433,14 +421,13 @@ const firebaseConfig = {
   appId: "1:313524556965:web:2f0a66d46a4624b8f0294c"
 };
 
-const FALLBACK_BASE_PAIRS = [
-];
+const FALLBACK_BASE_PAIRS = [];
 
 const app = document.getElementById("app"), $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const shuffle = a => { for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 
-let db, uid, pid, code, data = {}, stops = [], isHost = false, last = "", choice = null, lastPhaseSeen = null, busy = false;
+let db, uid, pid, code, data = {}, stops = [], isHost = false, last = "", choice = null, lastRoundKey = null, busy = false;
 const makePid = () => "p_" + (crypto.randomUUID ? crypto.randomUUID().slice(0, 8) : Math.random().toString(36).slice(2, 10));
 const getOrCreatePid = roomCode => {
   const key = `uc-pid-${roomCode}`;
@@ -448,7 +435,8 @@ const getOrCreatePid = roomCode => {
   if (!id) { id = makePid(); localStorage.setItem(key, id); }
   return id;
 };
-let lobbyTab = "game"; // "game" | "cats"
+
+let lobbyTab = "game";
 let basePairs = [...FALLBACK_BASE_PAIRS];
 let customPairs = loadCustomPairs();
 let enabledCats = loadEnabledCats();
@@ -510,10 +498,7 @@ function ensureCatsInit() {
 async function loadBaseJson() {
   try {
     const res = await fetch("./words.json", { cache: "no-store" });
-    if (res.ok) {
-      const parsed = sanitizePairs(await res.json());
-      basePairs = parsed;
-    }
+    if (res.ok) basePairs = sanitizePairs(await res.json());
   } catch {
     basePairs = [...FALLBACK_BASE_PAIRS];
   }
@@ -524,7 +509,7 @@ try {
   await loadBaseJson();
   const fb = initializeApp(firebaseConfig), auth = getAuth(fb);
   db = getDatabase(fb);
-  await setPersistence(auth, browserSessionPersistence);
+  await setPersistence(auth, browserLocalPersistence);
   uid = (await signInAnonymously(auth)).user.uid;
 
   const urlRoom = (new URLSearchParams(window.location.search).get("room") || "").trim().toUpperCase();
@@ -569,9 +554,9 @@ async function enter(creating){
   if (!/^[A-Z0-9]{5}$/.test(code)) return alert("Le code fait 5 caractères.");
   try {
     pid = getOrCreatePid(code);
-    if (creating) { await set(path("host"), pid); await set(path("state"), {phase:"lobby"}); }
+    if (creating) { await set(path("host"), uid); await set(path("state"), {phase:"lobby"}); }
     else if (!(await get(path("host"))).exists()) return alert("Salon introuvable.");
-    await update(path("players/" + pid), { name: pseudo, uid, online: true, lastSeen: Date.now() });
+    await update(path("players/" + uid), { name: pseudo, pid, online: true, lastSeen: Date.now() });
     sessionStorage.setItem("code", code);
     const u = new URL(window.location.href);
     u.searchParams.set("room", code);
@@ -584,15 +569,14 @@ async function listen(){
   stops.forEach(stop => stop());
   stops = [];
   const hostVal = (await get(path("host"))).val();
-  isHost = hostVal === pid || hostVal === uid;
-  if (hostVal === uid) await set(path("host"), pid);
+  isHost = hostVal === uid;
   const keys = ["state","players","cards","picked","ready","voted","guess"];
   if (isHost) keys.push("votes");
   stops = keys.map(k => onValue(path(k), s => { data[k] = s.val(); render(); }));
 }
 
 const name = id => esc(data.players?.[id]?.name || "Parti");
-const alive = () => data.state.ids.filter(id => !data.state.out?.[id]);
+const alive = () => (data.state.ids || []).filter(id => !data.state.out?.[id]);
 const host = html => isHost ? html : `<p class="wait">En attente de l’hôte…</p>`;
 const rank = r => ["Civil","Mr. White","Undercover"].indexOf(r);
 
@@ -605,7 +589,7 @@ function renderCategoriesTab() {
     customPairs.filter(p => enabledCats.custom[p.category] !== false).length;
 
   const renderList = (sourceKey, groups, emptyMsg) => {
-  if (!groups.length) return `<p class="wait" style="text-align:left;margin:6px 0">${emptyMsg}</p>`;
+    if (!groups.length) return `<p class="wait" style="text-align:left;margin:6px 0">${emptyMsg}</p>`;
     return groups.map(([cat, list]) => {
       const checked = enabledCats[sourceKey][cat] !== false;
       return `<label class="cat-row">
@@ -645,14 +629,14 @@ function render(){
   if (!s || !players) return;
 
   const roundKey = `${s.phase}:${s.round || 0}:${s.game || 0}`;
-  if (roundKey !== lastPhaseSeen) {
-    lastPhaseSeen = roundKey;
+  if (roundKey !== lastRoundKey) {
+    lastRoundKey = roundKey;
     choice = null;
   }
 
   const picked = data.picked || {}, ready = data.ready || {}, voted = data.voted || {};
-  const playing = s.ids?.includes(pid), up = playing && !s.out?.[pid];
-  const mine = picked[pid];
+  const playing = s.ids?.includes(uid), up = playing && !s.out?.[uid];
+  const mine = picked[uid];
   if (mine && data.wordKey !== s.game + mine) {
     data.wordKey = s.game + mine; data.word = undefined;
     get(path("deck/"+mine)).then(x => { data.word = x.val(); render(); });
@@ -666,7 +650,10 @@ function render(){
 
   if (s.phase === "lobby") {
     h = `<p class="sub-meta">Code du salon</p><div class="code">${code}</div>
-      <ul>${Object.keys(players).map(id => `<li><span>${name(id)}</span><span style="color:var(--mut);font-size:.7rem">CONNECTÉ</span></li>`).join("")}</ul>`;
+      <ul>${Object.keys(players).map(id => {
+        const online = players[id]?.online !== false;
+        return `<li class="${online ? "" : "out"}"><span>${name(id)}</span><span style="color:var(--mut);font-size:.7rem">${online ? "CONNECTÉ" : "PARTI"}</span></li>`;
+      }).join("")}</ul>`;
 
     if (isHost) {
       h += `<div class="tabs">
@@ -689,40 +676,39 @@ function render(){
   } else if (s.phase === "draw") {
     if (!mine) h = `<h2>Choisis un dossier</h2><div class="grid">${s.ids.map((_,i) => "c"+i)
       .filter(c => !data.cards?.[c]).map(c => `<button class="card" data-card="${c}">?</button>`).join("")}</div>`;
-    else if (!ready[pid]) h = `<h2>Ton mot secret</h2>${wordCardHtml}<button id="seen">J’ai mémorisé</button>`;
+    else if (!ready[uid]) h = `<h2>Ton mot secret</h2>${wordCardHtml}<button id="seen">J’ai mémorisé</button>`;
     else h = `<h2>En attente des agents</h2><ul>${s.ids.map(id =>
       `<li><span>${name(id)}</span><span>${ready[id] ? "PRÊT" : "EN COURS"}</span></li>`).join("")}</ul>`;
   } else if (s.phase === "words") {
     h = `<h2>Tour de parole</h2>
-      <ol>${s.order.map((id,i) => `<li class="${s.out?.[id]?"out":""}"><span>0${i+1}. ${name(id)}</span><span>${s.out?.[id]?"HS":"ACTIF"}</span></li>`).join("")}</ol>
+      <ol>${(s.order || []).map((id,i) => `<li class="${s.out?.[id]?"out":""}"><span>0${i+1}. ${name(id)}</span><span>${s.out?.[id]?"HS":"ACTIF"}</span></li>`).join("")}</ol>
       <details><summary>Revoir mon mot</summary>${wordCardHtml}</details>` + host(`<button id="tovote">Passer au vote</button>`);
   } else if (s.phase === "vote") {
     const aliveIds = alive();
     if (choice && !aliveIds.includes(choice)) choice = null;
     const n = aliveIds.filter(id => voted[id]).length;
     h = `<h2>Qui éliminer ?</h2><p class="sub-meta">${n} / ${aliveIds.length} votes enregistrés</p>`;
-    if (up && !voted[pid]) h += aliveIds.filter(id => id !== pid).map(id =>
+    if (up && !voted[uid]) h += aliveIds.filter(id => id !== uid).map(id =>
       `<button class="alt ${choice===id?"sel":""}" data-choice="${id}">${name(id)}</button>`).join("")
       + `<button id="confirm" ${choice?"":"disabled"}>Confirmer mon vote</button>`;
     else h += `<p class="wait">${up ? "Ton vote est enregistré." : "Tu es éliminé.e, tu ne votes plus."}</p>`;
     if (isHost) h += `<button class="alt" id="force">Forcer le décompte</button>`;
   } else if (s.phase === "result") {
     h = `<h2>${s.eliminated ? name(s.eliminated)+" est éliminé.e" : "Égalité — nouveau vote"}</h2>
-      <ul>${s.tally.map(([id,n]) => `<li class="${id===s.eliminated?"top":""}"><span>${name(id)}</span><span>${n} vote(s)</span></li>`).join("")}</ul>`
+      <ul>${(s.tally || []).map(([id,n]) => `<li class="${id===s.eliminated?"top":""}"><span>${name(id)}</span><span>${n} vote(s)</span></li>`).join("")}</ul>`
       + host(`<button id="next">Continuer</button>`);
   } else if (s.phase === "reveal") {
     h = `<h2 class="flip">${name(s.eliminated)} ${s.role === "Civil" ? "n’était pas un imposteur" : "était un imposteur : "+s.role}</h2>`;
-    if (s.role === "Mr. White" && s.eliminated === pid) h += `<input id="guess" placeholder="Le mot des civils ?"><button id="send">Proposer</button>`;
+    if (s.role === "Mr. White" && s.eliminated === uid) h += `<input id="guess" placeholder="Le mot des civils ?"><button id="send">Proposer</button>`;
     if (s.role === "Mr. White" && data.guess) h += `<p>Proposition : ${esc(data.guess)}</p>`;
     h += host(`<button id="after">Continuer</button>`);
   } else if (s.phase === "end") {
-    h = `<h2>${esc(s.winner)}</h2><div class="grid">${[...s.ids].sort((a,b) => rank(s.roles[a]) - rank(s.roles[b])).map((id,i) =>
+    h = `<h2>${esc(s.winner)}</h2><div class="grid">${[...(s.ids || [])].sort((a,b) => rank(s.roles[a]) - rank(s.roles[b])).map((id,i) =>
       `<div class="card flip ${s.roles[id]==="Civil"?"":"bad"}" style="animation-delay:${i*.2}s"><small>${name(id)}</small><span>${esc(s.words?.[id] || "")}</span><small>${s.roles[id]}</small></div>`).join("")}</div>`
       + host(`<button id="replay">Rejouer avec la même équipe</button>`);
   }
   h += `<button class="alt" id="leave">Quitter</button>`;
 
-  // Menu engrenage avec lien d'invitation direct
   $("gear").hidden = false;
   const link = inviteUrl(code);
   const menu = `
@@ -742,7 +728,7 @@ function render(){
     }
   }
 
-  if (h !== last || s.phase !== lastPhaseSeen) {
+  if (h !== last) {
     const kept = ["nu","nw","guess"].map(i => [i, $(i)?.value]);
     app.innerHTML = last = h;
     kept.forEach(([i,v]) => { if ($(i) && v !== undefined) $(i).value = v; });
@@ -754,7 +740,7 @@ function render(){
     bind();
   }
   if (isHost && !busy) {
-    if (s.phase === "draw" && s.ids.every(id => ready[id])) toWords();
+    if (s.phase === "draw" && (s.ids || []).length > 0 && s.ids.every(id => ready[id])) toWords();
     if (s.phase === "vote" && alive().length > 0 && alive().every(id => voted[id] && data.votes?.[id] !== undefined)) count();
   }
 }
@@ -795,13 +781,13 @@ function bind(){
   });
 
   app.querySelectorAll("[data-card]").forEach(b => b.onclick = () =>
-    update(ref(db, `rooms/${code}`), {["cards/"+b.dataset.card]:pid, ["picked/"+pid]:b.dataset.card})
+    update(ref(db, `rooms/${code}`), {["cards/"+b.dataset.card]:uid, ["picked/"+uid]:b.dataset.card})
       .catch(() => alert("Carte déjà prise, choisis-en une autre.")));
   app.querySelectorAll("[data-choice]").forEach(b => b.onclick = () => { choice = b.dataset.choice; last = ""; render(); });
   on("start", start);
-  on("seen", () => save({["ready/"+pid]:true}));
+  on("seen", () => save({["ready/"+uid]:true}));
   on("tovote", () => { choice = null; save(resetRoundVotes({ "state/phase": "vote" })); });
-  on("confirm", () => save({["votes/"+pid]:choice, ["voted/"+pid]:true}));
+  on("confirm", () => save({["votes/"+uid]:choice, ["voted/"+uid]:true}));
   on("force", count);
   on("next", next);
   on("send", () => save({guess: $("guess").value.trim()}));
@@ -809,11 +795,12 @@ function bind(){
   on("replay", () => save({state:{phase:"lobby"}, ...wipe}));
   on("leave", async () => {
     stops.forEach(x => x());
-    await update(path("players/" + pid), { online: false, lastSeen: Date.now() });
+    await update(path("players/" + uid), { online: false, lastSeen: Date.now() });
     sessionStorage.removeItem("code");
     location.reload();
   });
 }
+
 const wipe = {
   cards: null, picked: null, ready: null, voted: null,
   votes: null, tally: null, eliminated: null, guess: null, deck: null, hostData: null
@@ -840,7 +827,9 @@ function start(){
     ...basePairs.filter(p => enabledCats.base[p.category] !== false),
     ...customPairs.filter(p => enabledCats.custom[p.category] !== false)
   ];
-  const ids = Object.keys(data.players);
+  const ids = Object.entries(data.players || {})
+    .filter(([, p]) => p?.online !== false)
+    .map(([id]) => id);
   if (!activePool.length) return alert("Active au moins une catégorie de mots dans l’onglet Catégories.");
   if (ids.length < 3 || ids.length - nu - nw <= nu + nw) return alert("Il faut au moins 3 joueurs et une majorité de civils.");
 
