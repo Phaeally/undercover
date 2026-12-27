@@ -631,9 +631,9 @@ function render(){
   const s = data.state, players = data.players;
   if (!s || !players) return;
 
-  // Reset de la sélection de vote à chaque entrée en phase "vote" pour tous les joueurs
-  if (s.phase !== lastPhaseSeen) {
-    lastPhaseSeen = s.phase;
+  const roundKey = `${s.phase}:${s.round || 0}:${s.game || 0}`;
+  if (roundKey !== lastPhaseSeen) {
+    lastPhaseSeen = roundKey;
     choice = null;
   }
 
@@ -729,7 +729,7 @@ function render(){
     }
   }
 
-  if (h !== last) {
+  if (h !== last || s.phase !== lastPhaseSeen) {
     const kept = ["nu","nw","guess"].map(i => [i, $(i)?.value]);
     app.innerHTML = last = h;
     kept.forEach(([i,v]) => { if ($(i) && v !== undefined) $(i).value = v; });
@@ -742,9 +742,8 @@ function render(){
   }
   if (isHost && !busy) {
     if (s.phase === "draw" && s.ids.every(id => ready[id])) toWords();
-    if (s.phase === "vote" && alive().every(id => voted[id] && data.votes?.[id])) count();
+    if (s.phase === "vote" && alive().length > 0 && alive().every(id => voted[id] && data.votes?.[id] !== undefined)) count();
   }
-}
 
 function bind(){
   const on = (i, fn) => { if ($(i)) $(i).onclick = fn; };
@@ -787,7 +786,7 @@ function bind(){
   app.querySelectorAll("[data-choice]").forEach(b => b.onclick = () => { choice = b.dataset.choice; last = ""; render(); });
   on("start", start);
   on("seen", () => save({["ready/"+uid]:true}));
-  on("tovote", () => { choice = null; save({votes:null, voted:null, "state/phase":"vote"}); });
+  on("tovote", () => { choice = null; save(resetRoundVotes({ "state/phase": "vote" })); });
   on("confirm", () => save({["votes/"+uid]:choice, ["voted/"+uid]:true}));
   on("force", count);
   on("next", next);
@@ -796,7 +795,20 @@ function bind(){
   on("replay", () => save({state:{phase:"lobby"}, ...wipe}));
   on("leave", async () => { stops.forEach(x => x()); await set(path("players/"+uid), null); sessionStorage.removeItem("code"); location.reload(); });
 }
-const wipe = {cards:null, picked:null, ready:null, voted:null, votes:null, guess:null, deck:null, hostData:null};
+const wipe = {
+  cards: null, picked: null, ready: null, voted: null,
+  votes: null, tally: null, eliminated: null, guess: null, deck: null, hostData: null
+};
+const resetRoundVotes = extra => ({
+  votes: null,
+  voted: null,
+  "state/tally": null,
+  "state/eliminated": null,
+  "state/role": null,
+  guess: null,
+  "state/round": Date.now(),
+  ...extra
+});
 
 function start(){
   ensureCatsInit();
@@ -838,33 +850,60 @@ function start(){
 const secret = async () => (await get(path("hostData"))).val();
 
 async function toWords(){
+  if (busy || data.state?.phase !== "draw") return;
   busy = true;
   const h = await secret(), order = [...data.state.order];
   while (h.roles[data.picked[order[0]]] === "Mr. White") order.push(order.shift());
-  await save({"state/phase":"words", "state/order":order});
+  await save({"state/phase":"words", "state/order":order, "state/round":Date.now()});
   busy = false;
 }
 async function count(){
+  if (busy || data.state?.phase !== "vote") return;
   busy = true;
-  const tally = alive().map(id => [id, Object.values(data.votes || {}).filter(v => v === id).length]).sort((a,b) => b[1]-a[1]);
-  const eliminated = tally[0][1] > 0 && tally[0][1] > tally[1][1] ? tally[0][0] : null;
-  await save({"state/phase":"result", "state/tally":tally, "state/eliminated":eliminated});
+  const votesObj = data.votes || {};
+  const tally = alive()
+    .map(id => [id, Object.values(votesObj).filter(v => v === id).length])
+    .sort((a,b) => b[1]-a[1]);
+  const eliminated = tally[0] && tally[0][1] > 0 && tally[0][1] > (tally[1]?.[1] ?? 0) ? tally[0][0] : null;
+  await save({"state/phase":"result", "state/tally":tally, "state/eliminated":eliminated, "state/round":Date.now()});
   busy = false;
 }
 async function next(){
+  if (busy) return;
+  busy = true;
   const id = data.state.eliminated;
-  if (!id) { choice = null; return save({votes:null, voted:null, "state/phase":"vote"}); }
+  if (!id) {
+    choice = null;
+    await save(resetRoundVotes({ "state/phase": "vote" }));
+    busy = false;
+    return;
+  }
   const h = await secret();
-  save({"state/phase":"reveal", "state/role":h.roles[data.picked[id]], ["state/out/"+id]:true, guess:null});
+  await save({
+    votes: null,
+    voted: null,
+    guess: null,
+    "state/phase": "reveal",
+    "state/role": h.roles[data.picked[id]],
+    ["state/out/" + id]: true,
+    "state/round": Date.now()
+  });
+  busy = false;
 }
 async function after(){
+  if (busy) return;
+  busy = true;
   const h = await secret(), s = data.state;
   const roles = Object.fromEntries(s.ids.map(id => [id, h.roles[data.picked[id]]]));
   const left = alive(), bad = left.filter(id => roles[id] !== "Civil").length;
   const norm = t => t.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
   const winner = s.role === "Mr. White" && data.guess && norm(data.guess) === norm(h.civil) ? "Mr. White a trouvé le mot et gagne !"
     : !bad ? "Les civils gagnent !" : left.length <= 2 ? "Les imposteurs gagnent !" : null;
-  save(winner ? {"state/phase":"end", "state/winner":winner, "state/roles":roles, "state/words":Object.fromEntries(s.ids.map(id => [id, roles[id] === "Civil" ? h.civil : roles[id] === "Undercover" ? h.under : "Aucun mot"]))} : {"state/phase":"words", guess:null});
+  await save(winner
+    ? {"state/phase":"end", "state/winner":winner, "state/roles":roles, "state/words":Object.fromEntries(s.ids.map(id => [id, roles[id] === "Civil" ? h.civil : roles[id] === "Undercover" ? h.under : "Aucun mot"]))}
+    : resetRoundVotes({ "state/phase": "words" })
+  );
+  busy = false;
 }
 </script>
 </body>
