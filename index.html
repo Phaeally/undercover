@@ -1,52 +1,507 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Undercover</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0c0c0c" id="theme-color-meta">
+<title>UNDERCOVER // DOSSIER</title>
+<script>
+  (function () {
+    const saved = localStorage.getItem("uc-theme");
+    const theme = saved === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", theme);
+    const meta = document.getElementById("theme-color-meta");
+    if (meta) meta.content = theme === "light" ? "#f4f2ed" : "#0c0c0c";
+  })();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#f5f3ff;--mut:#b7b0d6;--a:#8b5cf6;--b:#ec4899;--c:#22d3ee;--glass:#ffffff12;--line:#ffffff26}
-*{box-sizing:border-box}
-body{margin:0;min-height:100dvh;background:#0c0820;color:var(--ink);font:16px/1.5 "Outfit",system-ui,sans-serif;text-align:center}
-body::before{content:"";position:fixed;inset:-30%;z-index:-1;background:radial-gradient(circle at 25% 30%,#7c3aed88,transparent 35%),radial-gradient(circle at 75% 25%,#db277766,transparent 32%),radial-gradient(circle at 55% 80%,#0891b266,transparent 38%);animation:drift 16s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate(8%,-6%) rotate(12deg)}}
-main{max-width:640px;min-height:100dvh;margin:auto;padding:24px 16px 0;display:flex;flex-direction:column}
-#app{flex:1;display:flex;flex-direction:column}
-h1{font:800 clamp(2.6rem,11vw,4.2rem)/1.1 "Unbounded",sans-serif;margin:0 0 20px;font-size:clamp(2rem,9vw,3.6rem);background:linear-gradient(90deg,var(--c),var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{font-weight:800;font-size:1.7rem}
-input,select,textarea,button{font:inherit;border-radius:16px;padding:14px 18px;margin:6px 0;border:1px solid var(--line);background:var(--glass);color:var(--ink);backdrop-filter:blur(14px)}
-option{color:#000}input,textarea{width:100%}
-:focus-visible{outline:3px solid var(--c);outline-offset:2px}
-button{width:100%;cursor:pointer;font-weight:800;border:0;background:linear-gradient(100deg,var(--a),var(--b));box-shadow:0 8px 28px #a855f755;transition:transform .15s,filter .15s}
-button:hover{transform:translateY(-2px);filter:brightness(1.12)}
-button:disabled{opacity:.4;cursor:default}
-button.alt{background:var(--glass);border:1px solid var(--line);box-shadow:none}
-button.sel{background:#22d3ee33;border-color:var(--c);box-shadow:0 0 24px #22d3ee66}
-ul,ol{padding:0;list-style:none}
-li{display:flex;justify-content:space-between;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin:8px 0;backdrop-filter:blur(14px);font-weight:600}
-li.out{opacity:.4;text-decoration:line-through}
-li.top{background:linear-gradient(100deg,#e11d48,#f97316);font-size:1.35rem;font-weight:800;box-shadow:0 0 36px #f43f5e88}
-.code{font:800 2.4rem "Unbounded",sans-serif;letter-spacing:.2em;color:var(--c);text-shadow:0 0 24px #22d3ee99}
-.grid{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
-.card{width:112px;height:164px;margin:0;padding:8px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-wrap:anywhere;font-weight:800;font-size:1.15rem;background:linear-gradient(160deg,#fff,#e9e3ff);color:#1e1147;border:3px solid var(--c);box-shadow:0 14px 34px #0008}
-button.card{color:#fff;font-size:3.2rem;border:2px solid #fff6;background:radial-gradient(circle,#fff3 0 26%,transparent 27%),linear-gradient(145deg,#4c1d95,#a21caf 55%,#0e7490)}
-button.card:hover{transform:translateY(-10px) rotate(-3deg);box-shadow:0 0 36px #c084fcaa}
-.big{width:230px;height:320px;font-size:2.1rem;margin:16px auto;box-shadow:0 0 60px #22d3ee88;animation:flip .7s both}
-.card.bad{background:linear-gradient(160deg,#fb7185,#be123c);color:#fff;border-color:#fecdd3;box-shadow:0 0 36px #f43f5ecc}
-.flip{animation:flip .5s both}
-@keyframes flip{from{transform:perspective(700px) rotateY(90deg)}to{transform:perspective(700px) rotateY(0)}}
-.dock{margin-top:auto;position:sticky;bottom:0;padding:16px 0 calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#0c0820 35%)}
-.wait{color:var(--mut);margin:8px}
-@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+  :root,
+  [data-theme="dark"] {
+    --bg: #0c0c0c;
+    --bg-elev: #141414;
+    --surface: #181818;
+    --ink: #f4f2ed;
+    --mut: #8e8a80;
+    --line: #2c2c2c;
+    --line-strong: #4a4a4a;
+    --accent: #e53935;
+    --accent-ink: #0c0c0c;
+    --stamp-bg: rgba(229, 57, 53, 0.14);
+    --card-back: #1a1a1a;
+    --card-front: #f4f2ed;
+    --card-front-ink: #0c0c0c;
+    --shadow: none;
+  }
+
+  [data-theme="light"] {
+    --bg: #f4f2ed;
+    --bg-elev: #ebe7de;
+    --surface: #ffffff;
+    --ink: #0e0e0e;
+    --mut: #625e54;
+    --line: #c9c3b6;
+    --line-strong: #0e0e0e;
+    --accent: #d92b2b;
+    --accent-ink: #f4f2ed;
+    --stamp-bg: rgba(217, 43, 43, 0.09);
+    --card-back: #0e0e0e;
+    --card-front: #ffffff;
+    --card-front-ink: #0e0e0e;
+    --shadow: none;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(to right, var(--line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: -1px -1px;
+    color: var(--ink);
+    font: 15px/1.5 "JetBrains Mono", ui-monospace, monospace;
+    text-align: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  main {
+    max-width: 600px;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line-strong);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mut);
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .badge-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  .badge-live::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  .icon-btn {
+    width: auto;
+    margin: 0;
+    padding: 6px 10px;
+    font: 800 0.7rem/1 "JetBrains Mono", monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .icon-btn:hover {
+    background: var(--ink);
+    color: var(--bg);
+    transform: none;
+    filter: none;
+  }
+
+  header.hero {
+    padding: 20px 0 16px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font: 800 clamp(2.2rem, 10vw, 3.4rem)/0.95 "Space Grotesk", system-ui, sans-serif;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .sub-meta {
+    margin: 8px 0 0;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mut);
+  }
+
+  h2 {
+    font: 800 1.25rem/1.2 "Space Grotesk", system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin: 12px 0 16px;
+  }
+
+  p { margin: 8px 0; }
+  label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    margin: 6px 0;
+    border: 1px solid var(--line);
+    background: var(--bg-elev);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  #app {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  input, select, textarea, button {
+    font: inherit;
+    border-radius: 0;
+    padding: 13px 14px;
+    margin: 6px 0;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  select {
+    width: auto;
+    padding: 6px 10px;
+    margin: 0;
+    background: var(--bg);
+  }
+
+  option {
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  input, textarea {
+    width: 100%;
+    text-align: left;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: var(--mut);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  button {
+    width: 100%;
+    cursor: pointer;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.85rem;
+    background: var(--accent);
+    color: #ffffff;
+    border: 1px solid var(--accent);
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+  }
+
+  button:hover {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  button.alt {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+  }
+
+  button.alt:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  button.sel {
+    background: var(--stamp-bg);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  ul, ol {
+    padding: 0;
+    margin: 12px 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    margin: 0;
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  li.out {
+    opacity: 0.38;
+    text-decoration: line-through;
+  }
+
+  li.top {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+    font-size: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .code {
+    display: inline-block;
+    font: 800 2.2rem/1 "JetBrains Mono", monospace;
+    letter-spacing: 0.22em;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    background: var(--stamp-bg);
+    padding: 12px 20px;
+    margin: 8px auto 16px;
+  }
+
+  .grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin: 12px 0;
+  }
+
+  .card {
+    width: 112px;
+    height: 158px;
+    margin: 0;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    overflow-wrap: anywhere;
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    background: var(--card-front);
+    color: var(--card-front-ink);
+    border: 2px solid var(--line-strong);
+  }
+
+  .card small {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+
+  button.card {
+    background: var(--card-back);
+    color: var(--ink);
+    font: 800 2.4rem "JetBrains Mono", monospace;
+    border: 1px solid var(--line-strong);
+    position: relative;
+  }
+
+  button.card::after {
+    content: "CLASSIFIÉ";
+    position: absolute;
+    bottom: 10px;
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+    color: var(--mut);
+  }
+
+  button.card:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--stamp-bg);
+  }
+
+  .big {
+    width: 240px;
+    height: 300px;
+    font-size: 1.9rem;
+    margin: 14px auto;
+    border: 2px solid var(--accent);
+    animation: flip 0.45s both;
+  }
+
+  .card.bad {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+
+  .flip { animation: flip 0.4s both; }
+  @keyframes flip {
+    from { transform: perspective(700px) rotateY(90deg); }
+    to { transform: perspective(700px) rotateY(0); }
+  }
+
+  details summary {
+    cursor: pointer;
+    padding: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg-elev);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    list-style: none;
+  }
+
+  details summary::-webkit-details-marker { display: none; }
+
+  .dock {
+    margin-top: auto;
+    position: sticky;
+    bottom: 0;
+    padding: 14px 0 calc(14px + env(safe-area-inset-bottom));
+    background: var(--bg);
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .wait {
+    color: var(--mut);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 8px;
+  }
+
+  #gear {
+    position: relative;
+    margin: 0;
+  }
+
+  #gear summary {
+    padding: 6px 10px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font: 800 0.7rem/1 "JetBrains Mono", monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  #gear summary:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  #panel {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    width: 240px;
+    padding: 14px;
+    background: var(--bg);
+    border: 1px solid var(--line-strong);
+    text-align: center;
+    z-index: 20;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before { animation: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
-<main><h1>Undercover</h1><div id="app">Chargement…</div></main>
+<main>
+  <div class="topbar">
+    <span class="badge-live">Dossier #UC-04</span>
+    <div class="topbar-right">
+      <button type="button" class="icon-btn" id="themeToggle" aria-label="Changer de thème">☀ Papier</button>
+      <details id="gear" hidden>
+        <summary aria-label="Réglages">Menu</summary>
+        <div id="panel"></div>
+      </details>
+    </div>
+  </div>
+
+  <header class="hero">
+    <h1>Undercover</h1>
+    <p class="sub-meta">Accès restreint — Protocole d’infiltration</p>
+  </header>
+
+  <div id="app">Chargement du dossier…</div>
+</main>
+
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,signInAnonymously,setPersistence,browserSessionPersistence} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getDatabase,ref,set,get,update,onValue} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+// Gestion du thème (Sombre par défaut, switch vers Papier blanc)
+const themeBtn = document.getElementById("themeToggle");
+const themeMeta = document.getElementById("theme-color-meta");
+const applyTheme = t => {
+  document.documentElement.setAttribute("data-theme", t);
+  localStorage.setItem("uc-theme", t);
+  themeBtn.textContent = t === "dark" ? "☀ Papier" : "☾ Sombre";
+  if (themeMeta) themeMeta.content = t === "dark" ? "#0c0c0c" : "#f4f2ed";
+};
+applyTheme(localStorage.getItem("uc-theme") === "light" ? "light" : "dark");
+themeBtn.onclick = () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  applyTheme(next);
+};
 
 const firebaseConfig = {
   apiKey: "AIzaSyAEqiFHkI02Utw2Mq_vNCklNWw3mUNycQE",
@@ -75,10 +530,10 @@ try {
 } catch (e) { app.textContent = "Connexion impossible : " + e.message; }
 
 function home(){
-  app.innerHTML = `<input id="name" maxlength="20" placeholder="Ton pseudo">
-    <button id="create">Créer un salon</button>
-    <input id="code" maxlength="5" placeholder="Code du salon">
-    <button class="alt" id="join">Rejoindre</button>`;
+  app.innerHTML = `<input id="name" maxlength="20" placeholder="Nom de code / Pseudo">
+    <button id="create">Ouvrir un salon</button>
+    <input id="code" maxlength="5" placeholder="Code du salon (5 car.)">
+    <button class="alt" id="join">Rejoindre le dossier</button>`;
   $("create").onclick = () => enter(true);
   $("join").onclick = () => enter(false);
 }
@@ -106,13 +561,13 @@ const name = id => esc(data.players?.[id]?.name || "Parti");
 const alive = () => data.state.ids.filter(id => !data.state.out?.[id]);
 const host = html => isHost ? html : `<p class="wait">En attente de l’hôte…</p>`;
 
+const rank = r => ["Civil","Mr. White","Undercover"].indexOf(r);
 function render(){
   const s = data.state, players = data.players;
   if (!s || !players) return;
   const picked = data.picked || {}, ready = data.ready || {}, voted = data.voted || {};
   const playing = s.ids?.includes(uid), up = playing && !s.out?.[uid];
   const mine = picked[uid];
-  // récupère le mot de la carte choisie
   if (mine && data.wordKey !== s.game + mine) {
     data.wordKey = s.game + mine; data.word = undefined;
     get(path("deck/"+mine)).then(x => { data.word = x.val(); render(); });
@@ -121,36 +576,36 @@ function render(){
   let h = "";
 
   if (s.phase === "lobby") {
-    h = `<p>Code du salon</p><div class="code">${code}</div>
-      <ul>${Object.keys(players).map(id => `<li>${name(id)}</li>`).join("")}</ul>`;
-    h += host(`<p>Paires de mots, une par ligne (mot1;mot2)</p>
+    h = `<p class="sub-meta">Code du salon</p><div class="code">${code}</div>
+      <ul>${Object.keys(players).map(id => `<li><span>${name(id)}</span><span style="color:var(--mut);font-size:.7rem">CONNECTÉ</span></li>`).join("")}</ul>`;
+    h += host(`<p class="sub-meta" style="text-align:left">Paires de mots (mot1;mot2)</p>
       <textarea id="pairs" rows="5">${esc(localStorage.getItem("pairs") || "chat;tigre\nplage;piscine\ncafé;thé")}</textarea>
       <label>Undercovers <select id="nu"><option>1</option><option>2</option><option>3</option></select></label>
       <label>Mr. White <select id="nw"><option>0</option><option>1</option></select></label>
       <button id="start">Lancer la partie</button>`);
   } else if (!playing) {
-    h = `<p>Une partie est en cours. Tu joueras à la suivante.</p>`;
+    h = `<p class="wait">Une partie est en cours. Tu joueras à la suivante.</p>`;
   } else if (s.phase === "draw") {
-    if (!mine) h = `<h2>Choisis une carte</h2><div class="grid">${s.ids.map((_,i) => "c"+i)
+    if (!mine) h = `<h2>Choisis un dossier</h2><div class="grid">${s.ids.map((_,i) => "c"+i)
       .filter(c => !data.cards?.[c]).map(c => `<button class="card" data-card="${c}">?</button>`).join("")}</div>`;
-    else if (!ready[uid]) h = `<h2>Ton mot</h2><div class="card big">${word}</div><button id="seen">J’ai vu</button>`;
-    else h = `<h2>En attente des autres joueurs</h2><ul>${s.ids.map(id =>
-      `<li>${name(id)}<span>${ready[id] ? "✅ Prêt" : "⏳ Pas prêt"}</span></li>`).join("")}</ul>`;
+    else if (!ready[uid]) h = `<h2>Ton mot secret</h2><div class="card big">${word}</div><button id="seen">J’ai mémorisé</button>`;
+    else h = `<h2>En attente des agents</h2><ul>${s.ids.map(id =>
+      `<li><span>${name(id)}</span><span>${ready[id] ? "PRÊT" : "EN COURS"}</span></li>`).join("")}</ul>`;
   } else if (s.phase === "words") {
-    h = `<h2>Chacun son tour, donnez un mot</h2>
-      <ol>${s.order.map((id,i) => `<li class="${s.out?.[id]?"out":""}">${i+1}. ${name(id)}</li>`).join("")}</ol>
+    h = `<h2>Tour de parole</h2>
+      <ol>${s.order.map((id,i) => `<li class="${s.out?.[id]?"out":""}"><span>0${i+1}. ${name(id)}</span><span>${s.out?.[id]?"HS":"ACTIF"}</span></li>`).join("")}</ol>
       <details><summary>Revoir mon mot</summary><h2>${word}</h2></details>` + host(`<button id="tovote">Passer au vote</button>`);
   } else if (s.phase === "vote") {
     const n = alive().filter(id => voted[id]).length;
-    h = `<h2>Qui éliminer ?</h2><p>${n} sur ${alive().length} ont voté</p>`;
+    h = `<h2>Qui éliminer ?</h2><p class="sub-meta">${n} / ${alive().length} votes enregistrés</p>`;
     if (up && !voted[uid]) h += alive().filter(id => id !== uid).map(id =>
       `<button class="alt ${choice===id?"sel":""}" data-choice="${id}">${name(id)}</button>`).join("")
       + `<button id="confirm" ${choice?"":"disabled"}>Confirmer mon vote</button>`;
-    else h += `<p>${up ? "Ton vote est enregistré." : "Tu es éliminé.e, tu ne votes plus."}</p>`;
+    else h += `<p class="wait">${up ? "Ton vote est enregistré." : "Tu es éliminé.e, tu ne votes plus."}</p>`;
     if (isHost) h += `<button class="alt" id="force">Forcer le décompte</button>`;
   } else if (s.phase === "result") {
-    h = `<h2>${s.eliminated ? name(s.eliminated)+" est éliminé.e" : "Égalité, on revote"}</h2>
-      <ul>${s.tally.map(([id,n]) => `<li class="${id===s.eliminated?"top":""}">${name(id)}<span>${n} vote(s)</span></li>`).join("")}</ul>`
+    h = `<h2>${s.eliminated ? name(s.eliminated)+" est éliminé.e" : "Égalité — nouveau vote"}</h2>
+      <ul>${s.tally.map(([id,n]) => `<li class="${id===s.eliminated?"top":""}"><span>${name(id)}</span><span>${n} vote(s)</span></li>`).join("")}</ul>`
       + host(`<button id="next">Continuer</button>`);
   } else if (s.phase === "reveal") {
     h = `<h2 class="flip">${name(s.eliminated)} ${s.role === "Civil" ? "n’était pas un imposteur" : "était un imposteur : "+s.role}</h2>`;
@@ -158,24 +613,33 @@ function render(){
     if (s.role === "Mr. White" && data.guess) h += `<p>Proposition : ${esc(data.guess)}</p>`;
     h += host(`<button id="after">Continuer</button>`);
   } else if (s.phase === "end") {
-    h = `<h2>${esc(s.winner)}</h2><div class="grid">${s.ids.map((id,i) =>
-      `<div class="card flip ${s.roles[id]==="Civil"?"":"bad"}" style="animation-delay:${i*.35}s">${name(id)}<small>${s.roles[id]}</small></div>`).join("")}</div>`
+    h = `<h2>${esc(s.winner)}</h2><div class="grid">${[...s.ids].sort((a,b) => rank(s.roles[a]) - rank(s.roles[b])).map((id,i) =>
+      `<div class="card flip ${s.roles[id]==="Civil"?"":"bad"}" style="animation-delay:${i*.2}s"><small>${name(id)}</small><span>${esc(s.words?.[id] || "")}</span><small>${s.roles[id]}</small></div>`).join("")}</div>`
       + host(`<button id="replay">Rejouer avec la même équipe</button>`);
   }
-  if (isHost && !["lobby","end"].includes(s.phase)) h += `<button class="alt" id="replay">Annuler la partie</button>`;
   h += `<button class="alt" id="leave">Quitter</button>`;
+
+  $("gear").hidden = false;
+  const menu = `<p class="sub-meta">Salon</p><div class="code" style="font-size:1.3rem;padding:8px 12px">${code}</div><button class="alt" id="gCopy">Copier le code</button>`
+    + (isHost && s.phase !== "lobby" ? `<button id="gRestart">Redistribuer</button><button class="alt" id="gLobby">Retour lobby</button>` : "");
+  if ($("panel").dataset.html !== menu) {
+    $("panel").innerHTML = $("panel").dataset.html = menu;
+    $("gCopy").onclick = () => navigator.clipboard.writeText(code).then(() => $("gCopy").textContent = "Code copié");
+    if ($("gRestart")) {
+      $("gRestart").onclick = () => { if (confirm("Redistribuer les cartes ?")) { $("gear").open = false; choice = null; start(); } };
+      $("gLobby").onclick = () => { if (confirm("Arrêter la partie ?")) { $("gear").open = false; save({state:{phase:"lobby"}, ...wipe}); } };
+    }
+  }
 
   if (h !== last) {
     const kept = ["pairs","nu","nw","guess"].map(i => [i, $(i)?.value]);
     app.innerHTML = last = h;
     kept.forEach(([i,v]) => { if ($(i) && v !== undefined) $(i).value = v; });
-    // boutons et messages regroupés en bas de page
     const dock = document.createElement("div"); dock.className = "dock";
     dock.append(...app.querySelectorAll(".wait,#start,#tovote,#force,#next,#after,#replay,#leave"));
     app.append(dock);
     bind();
   }
-  // l'hôte fait avancer la partie quand tout le monde a répondu
   if (isHost && !busy) {
     if (s.phase === "draw" && s.ids.every(id => ready[id])) toWords();
     if (s.phase === "vote" && alive().every(id => voted[id] && data.votes?.[id])) count();
@@ -202,9 +666,10 @@ function bind(){
 const wipe = {cards:null, picked:null, ready:null, voted:null, votes:null, guess:null, deck:null, hostData:null};
 
 function start(){
-  localStorage.setItem("pairs", $("pairs").value);
-  const pairs = $("pairs").value.split("\n").map(l => l.split(";").map(w => w.trim())).filter(p => p.length === 2 && p[0] && p[1]);
-  const ids = Object.keys(data.players), nu = +$("nu").value, nw = +$("nw").value;
+  const val = k => $(k)?.value ?? localStorage.setItem ? ($(k)?.value ?? localStorage.getItem(k)) : null;
+  ["pairs","nu","nw"].forEach(k => localStorage.setItem(k, val(k)));
+  const pairs = val("pairs").split("\n").map(l => l.split(";").map(w => w.trim())).filter(p => p.length === 2 && p[0] && p[1]);
+  const ids = Object.keys(data.players), nu = +val("nu"), nw = +val("nw");
   if (!pairs.length) return alert("Ajoute au moins une paire : mot1;mot2");
   if (ids.length < 3 || ids.length - nu - nw <= nu + nw) return alert("Il faut au moins 3 joueurs et une majorité de civils.");
   const [civil, under] = shuffle([...pairs[Math.floor(Math.random()*pairs.length)]]);
@@ -242,7 +707,7 @@ async function after(){
   const norm = t => t.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
   const winner = s.role === "Mr. White" && data.guess && norm(data.guess) === norm(h.civil) ? "Mr. White a trouvé le mot et gagne !"
     : !bad ? "Les civils gagnent !" : left.length <= 2 ? "Les imposteurs gagnent !" : null;
-  save(winner ? {"state/phase":"end", "state/winner":winner, "state/roles":roles} : {"state/phase":"words", guess:null});
+  save(winner ? {"state/phase":"end", "state/winner":winner, "state/roles":roles, "state/words":Object.fromEntries(s.ids.map(id => [id, roles[id] === "Civil" ? h.civil : roles[id] === "Undercover" ? h.under : "Aucun mot"]))} : {"state/phase":"words", guess:null});
 }
 </script>
 </body>
