@@ -332,6 +332,32 @@
   button.card:hover { border-color: var(--accent); color: var(--accent); background: var(--stamp-bg); }
   .big { width: 240px; height: 300px; font-size: 1.9rem; margin: 14px auto; border: 2px solid var(--accent); animation: flip 0.45s both; }
   .card.bad { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .card-word {
+    display: block;
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 800;
+    line-height: 1.05;
+  }
+  .card-univers {
+    display: block;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mut);
+  }
+  .big .card-word { font-size: 2rem; }
+  .big .card-univers {
+    font-size: 0.78rem;
+    max-width: 180px;
+    border-top-color: rgba(0, 0, 0, 0.18);
+    color: rgba(0, 0, 0, 0.62);
+  }
+  .flip { animation: flip 0.4s both; }
   .flip { animation: flip 0.4s both; }
   @keyframes flip { from { transform: perspective(700px) rotateY(90deg); } to { transform: perspective(700px) rotateY(0); } }
 
@@ -409,13 +435,6 @@ const firebaseConfig = {
 };
 
 const FALLBACK_BASE_PAIRS = [
-  { word1: "Enies Lobby", word2: "Marineford", category: "Lieu" },
-  { word1: "Poudlard", word2: "Pré-au-Lard", category: "Lieu" },
-  { word1: "Orochimaru", word2: "Jiraya", category: "Personnage" },
-  { word1: "Death Note", word2: "Bakuman", category: "Manga" },
-  { word1: "Chat", word2: "Tigre", category: "Animaux" },
-  { word1: "Plage", word2: "Piscine", category: "Lieu" },
-  { word1: "Café", word2: "Thé", category: "Boisson" }
 ];
 
 const app = document.getElementById("app"), $ = id => document.getElementById(id);
@@ -442,7 +461,8 @@ function sanitizePairs(raw) {
     .map(item => ({
       word1: String(item?.word1 ?? "").trim(),
       word2: String(item?.word2 ?? "").trim(),
-      category: String(item?.category ?? "Divers").trim() || "Divers"
+      category: String(item?.category ?? "Divers").trim() || "Divers",
+      univers: String(item?.univers ?? "").trim()
     }))
     .filter(p => p.word1 && p.word2);
 }
@@ -482,9 +502,11 @@ async function loadBaseJson() {
     const res = await fetch("./words.json", { cache: "no-store" });
     if (res.ok) {
       const parsed = sanitizePairs(await res.json());
-      if (parsed.length) basePairs = parsed;
+      basePairs = parsed;
     }
-  } catch { /* garde FALLBACK_BASE_PAIRS */ }
+  } catch {
+    basePairs = [...FALLBACK_BASE_PAIRS];
+  }
   ensureCatsInit();
 }
 
@@ -565,8 +587,8 @@ function renderCategoriesTab() {
     basePairs.filter(p => enabledCats.base[p.category] !== false).length +
     customPairs.filter(p => enabledCats.custom[p.category] !== false).length;
 
-  const renderList = (sourceKey, groups) => {
-    if (!groups.length) return `<p class="wait" style="text-align:left;margin:6px 0">Aucune paire dans cette source.</p>`;
+  const renderList = (sourceKey, groups, emptyMsg) => {
+  if (!groups.length) return `<p class="wait" style="text-align:left;margin:6px 0">${emptyMsg}</p>`;
     return groups.map(([cat, list]) => {
       const checked = enabledCats[sourceKey][cat] !== false;
       return `<label class="cat-row">
@@ -618,7 +640,11 @@ function render(){
     data.wordKey = s.game + mine; data.word = undefined;
     get(path("deck/"+mine)).then(x => { data.word = x.val(); render(); });
   }
-  const word = data.word === "" ? "Tu es Mr. White" : esc(data.word || "…");
+  const cardData = data.word;
+  const isWhite = cardData === "" || cardData?.word === "";
+  const word = isWhite ? "Tu es Mr. White" : esc(cardData?.word || "…");
+  const univers = !isWhite && cardData?.univers ? esc(cardData.univers) : "";
+  const wordCardHtml = `<div class="card big"><span class="card-word">${word}</span>${univers ? `<span class="card-univers">${univers}</span>` : ""}</div>`;
   let h = "";
 
   if (s.phase === "lobby") {
@@ -646,13 +672,13 @@ function render(){
   } else if (s.phase === "draw") {
     if (!mine) h = `<h2>Choisis un dossier</h2><div class="grid">${s.ids.map((_,i) => "c"+i)
       .filter(c => !data.cards?.[c]).map(c => `<button class="card" data-card="${c}">?</button>`).join("")}</div>`;
-    else if (!ready[uid]) h = `<h2>Ton mot secret</h2><div class="card big">${word}</div><button id="seen">J’ai mémorisé</button>`;
+    else if (!ready[uid]) h = `<h2>Ton mot secret</h2>${wordCardHtml}<button id="seen">J’ai mémorisé</button>`;
     else h = `<h2>En attente des agents</h2><ul>${s.ids.map(id =>
       `<li><span>${name(id)}</span><span>${ready[id] ? "PRÊT" : "EN COURS"}</span></li>`).join("")}</ul>`;
   } else if (s.phase === "words") {
     h = `<h2>Tour de parole</h2>
       <ol>${s.order.map((id,i) => `<li class="${s.out?.[id]?"out":""}"><span>0${i+1}. ${name(id)}</span><span>${s.out?.[id]?"HS":"ACTIF"}</span></li>`).join("")}</ol>
-      <details><summary>Revoir mon mot</summary><h2>${word}</h2></details>` + host(`<button id="tovote">Passer au vote</button>`);
+      <details><summary>Revoir mon mot</summary>${wordCardHtml}</details>` + host(`<button id="tovote">Passer au vote</button>`);
   } else if (s.phase === "vote") {
     const aliveIds = alive();
     if (choice && !aliveIds.includes(choice)) choice = null;
@@ -787,7 +813,14 @@ function start(){
   const [civil, under] = shuffle([pair.word1, pair.word2]);
   const roles = shuffle(ids.map((_,i) => i < nu ? "Undercover" : i < nu+nw ? "Mr. White" : "Civil"));
   const deck = {}, byCard = {};
-  roles.forEach((r,i) => { byCard["c"+i] = r; deck["c"+i] = r === "Civil" ? civil : r === "Undercover" ? under : ""; });
+  roles.forEach((r,i) => {
+    byCard["c"+i] = r;
+    deck["c"+i] = r === "Civil"
+      ? { word: civil, univers: pair.univers }
+      : r === "Undercover"
+        ? { word: under, univers: pair.univers }
+        : { word: "", univers: "" };
+  });
   save({...wipe, deck, hostData:{roles:byCard, civil, under}, state:{phase:"draw", game:Date.now(), ids, order:shuffle([...ids])}});
 }
 const secret = async () => (await get(path("hostData"))).val();
