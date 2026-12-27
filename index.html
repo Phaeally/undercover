@@ -26,12 +26,10 @@
     --line: #2c2c2c;
     --line-strong: #4a4a4a;
     --accent: #e53935;
-    --accent-ink: #0c0c0c;
     --stamp-bg: rgba(229, 57, 53, 0.14);
     --card-back: #1a1a1a;
     --card-front: #f4f2ed;
     --card-front-ink: #0c0c0c;
-    --shadow: none;
   }
 
   [data-theme="light"] {
@@ -43,20 +41,14 @@
     --line: #c9c3b6;
     --line-strong: #0e0e0e;
     --accent: #d92b2b;
-    --accent-ink: #f4f2ed;
     --stamp-bg: rgba(217, 43, 43, 0.09);
     --card-back: #0e0e0e;
     --card-front: #ffffff;
     --card-front-ink: #0e0e0e;
-    --shadow: none;
   }
 
   * { box-sizing: border-box; }
-
-  html {
-    background: var(--bg);
-    color: var(--ink);
-  }
+  html { background: var(--bg); color: var(--ink); }
 
   body {
     margin: 0;
@@ -74,7 +66,7 @@
   }
 
   main {
-    max-width: 600px;
+    max-width: 620px;
     min-height: 100dvh;
     margin: 0 auto;
     padding: 0 16px;
@@ -97,11 +89,7 @@
     color: var(--mut);
   }
 
-  .topbar-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+  .topbar-right { display: flex; align-items: center; gap: 8px; }
 
   .badge-live {
     display: inline-flex;
@@ -110,7 +98,6 @@
     color: var(--accent);
     font-weight: 800;
   }
-
   .badge-live::before {
     content: "";
     width: 7px;
@@ -130,32 +117,24 @@
     color: var(--ink);
     border: 1px solid var(--line-strong);
     cursor: pointer;
-    transition: background 0.15s, color 0.15s;
   }
-
-  .icon-btn:hover {
-    background: var(--ink);
-    color: var(--bg);
-    transform: none;
-    filter: none;
-  }
+  .icon-btn:hover { background: var(--ink); color: var(--bg); }
 
   header.hero {
-    padding: 20px 0 16px;
+    padding: 18px 0 14px;
     border-bottom: 1px solid var(--line);
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
 
   h1 {
-    font: 800 clamp(2.2rem, 10vw, 3.4rem)/0.95 "Space Grotesk", system-ui, sans-serif;
+    font: 800 clamp(2.1rem, 10vw, 3.2rem)/0.95 "Space Grotesk", system-ui, sans-serif;
     letter-spacing: -0.04em;
     text-transform: uppercase;
     margin: 0;
-    color: var(--ink);
   }
 
   .sub-meta {
-    margin: 8px 0 0;
+    margin: 6px 0 0;
     font-size: 0.72rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -163,13 +142,22 @@
   }
 
   h2 {
-    font: 800 1.25rem/1.2 "Space Grotesk", system-ui, sans-serif;
+    font: 800 1.2rem/1.2 "Space Grotesk", system-ui, sans-serif;
     text-transform: uppercase;
-    letter-spacing: 0.02em;
-    margin: 12px 0 16px;
+    margin: 10px 0 14px;
   }
 
-  p { margin: 8px 0; }
+  h3 {
+    font: 800 0.85rem/1.2 "Space Grotesk", system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 16px 0 8px;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
   label {
     display: flex;
     align-items: center;
@@ -178,287 +166,197 @@
     margin: 6px 0;
     border: 1px solid var(--line);
     background: var(--bg-elev);
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
   }
 
-  #app {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-  }
+  #app { flex: 1; display: flex; flex-direction: column; }
 
   input, select, textarea, button {
     font: inherit;
     border-radius: 0;
-    padding: 13px 14px;
+    padding: 12px 14px;
     margin: 6px 0;
     border: 1px solid var(--line-strong);
     background: var(--surface);
     color: var(--ink);
   }
 
-  select {
-    width: auto;
-    padding: 6px 10px;
-    margin: 0;
-    background: var(--bg);
-  }
-
-  option {
-    background: var(--bg);
-    color: var(--ink);
-  }
-
-  input, textarea {
-    width: 100%;
-    text-align: left;
-  }
+  select { width: auto; padding: 6px 10px; margin: 0; background: var(--bg); }
+  option { background: var(--bg); color: var(--ink); }
+  input, textarea { width: 100%; text-align: left; }
+  input[readonly] { opacity: 0.75; background: var(--bg-elev); }
 
   input::placeholder, textarea::placeholder {
     color: var(--mut);
     text-transform: uppercase;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     letter-spacing: 0.08em;
   }
 
-  :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   button {
     width: 100%;
     cursor: pointer;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-size: 0.85rem;
+    letter-spacing: 0.09em;
+    font-size: 0.82rem;
     background: var(--accent);
-    color: #ffffff;
+    color: #fff;
     border: 1px solid var(--accent);
     transition: background 0.12s, color 0.12s, border-color 0.12s;
   }
+  button:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  button:disabled { opacity: 0.35; cursor: not-allowed; }
+  button.alt { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); }
+  button.alt:hover { background: var(--ink); color: var(--bg); }
+  button.sel { background: var(--stamp-bg); color: var(--accent); border-color: var(--accent); }
+  button.sm { width: auto; padding: 6px 10px; font-size: 0.7rem; margin: 0; }
 
-  button:hover {
-    background: var(--ink);
-    color: var(--bg);
-    border-color: var(--ink);
-  }
-
-  button:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-  }
-
-  button.alt {
-    background: transparent;
-    color: var(--ink);
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin: 10px 0 12px;
     border: 1px solid var(--line-strong);
   }
+  .tabs button {
+    margin: 0;
+    border: 0;
+    border-right: 1px solid var(--line-strong);
+    background: var(--bg-elev);
+    color: var(--mut);
+  }
+  .tabs button:last-child { border-right: 0; }
+  .tabs button.active { background: var(--ink); color: var(--bg); }
 
-  button.alt:hover {
-    background: var(--ink);
-    color: var(--bg);
+  .source-box {
+    border: 1px solid var(--line-strong);
+    background: var(--bg-elev);
+    padding: 12px;
+    margin: 10px 0;
+    text-align: left;
+  }
+  .source-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .cat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.82rem;
+    cursor: pointer;
+    margin: 0;
+    background: var(--surface);
+  }
+  .cat-row:last-child { border-bottom: 0; }
+  .cat-left { display: flex; align-items: center; gap: 10px; }
+  .cat-count { color: var(--mut); font-size: 0.74rem; }
+  .cat-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
   }
 
-  button.sel {
-    background: var(--stamp-bg);
-    color: var(--accent);
-    border-color: var(--accent);
+  .invite-box {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-size: 0.72rem;
+    color: var(--mut);
+    word-break: break-all;
+    text-align: left;
   }
 
   ul, ol {
     padding: 0;
-    margin: 12px 0;
+    margin: 10px 0;
     list-style: none;
     border-top: 1px solid var(--line);
   }
-
   li {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 12px 14px;
+    padding: 11px 14px;
     margin: 0;
     background: var(--bg-elev);
     border-bottom: 1px solid var(--line);
     border-left: 1px solid var(--line);
     border-right: 1px solid var(--line);
     font-weight: 600;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
   }
-
-  li.out {
-    opacity: 0.38;
-    text-decoration: line-through;
-  }
-
-  li.top {
-    background: var(--accent);
-    color: #ffffff;
-    border-color: var(--accent);
-    font-size: 1rem;
-    font-weight: 800;
-    text-transform: uppercase;
-  }
+  li.out { opacity: 0.38; text-decoration: line-through; }
+  li.top { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 800; }
 
   .code {
     display: inline-block;
-    font: 800 2.2rem/1 "JetBrains Mono", monospace;
+    font: 800 2.1rem/1 "JetBrains Mono", monospace;
     letter-spacing: 0.22em;
     color: var(--accent);
     border: 2px solid var(--accent);
     background: var(--stamp-bg);
     padding: 12px 20px;
-    margin: 8px auto 16px;
+    margin: 8px auto 14px;
   }
 
-  .grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    justify-content: center;
-    margin: 12px 0;
-  }
-
+  .grid { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 12px 0; }
   .card {
-    width: 112px;
-    height: 158px;
-    margin: 0;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    overflow-wrap: anywhere;
-    font-family: "Space Grotesk", sans-serif;
-    font-weight: 800;
-    font-size: 1.05rem;
-    background: var(--card-front);
-    color: var(--card-front-ink);
-    border: 2px solid var(--line-strong);
+    width: 112px; height: 158px; margin: 0; padding: 10px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    overflow-wrap: anywhere; font-family: "Space Grotesk", sans-serif; font-weight: 800; font-size: 1.05rem;
+    background: var(--card-front); color: var(--card-front-ink); border: 2px solid var(--line-strong);
   }
-
-  .card small {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    opacity: 0.75;
-  }
-
+  .card small { font-family: "JetBrains Mono", monospace; font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; }
   button.card {
-    background: var(--card-back);
-    color: var(--ink);
-    font: 800 2.4rem "JetBrains Mono", monospace;
-    border: 1px solid var(--line-strong);
-    position: relative;
+    background: var(--card-back); color: var(--ink); font: 800 2.4rem "JetBrains Mono", monospace;
+    border: 1px solid var(--line-strong); position: relative;
   }
-
   button.card::after {
-    content: "CLASSIFIÉ";
-    position: absolute;
-    bottom: 10px;
-    font-size: 0.58rem;
-    letter-spacing: 0.14em;
-    color: var(--mut);
+    content: "CLASSIFIÉ"; position: absolute; bottom: 10px; font-size: 0.58rem; letter-spacing: 0.14em; color: var(--mut);
   }
-
-  button.card:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: var(--stamp-bg);
-  }
-
-  .big {
-    width: 240px;
-    height: 300px;
-    font-size: 1.9rem;
-    margin: 14px auto;
-    border: 2px solid var(--accent);
-    animation: flip 0.45s both;
-  }
-
-  .card.bad {
-    background: var(--accent);
-    color: #ffffff;
-    border-color: var(--accent);
-  }
-
+  button.card:hover { border-color: var(--accent); color: var(--accent); background: var(--stamp-bg); }
+  .big { width: 240px; height: 300px; font-size: 1.9rem; margin: 14px auto; border: 2px solid var(--accent); animation: flip 0.45s both; }
+  .card.bad { background: var(--accent); color: #fff; border-color: var(--accent); }
   .flip { animation: flip 0.4s both; }
-  @keyframes flip {
-    from { transform: perspective(700px) rotateY(90deg); }
-    to { transform: perspective(700px) rotateY(0); }
-  }
+  @keyframes flip { from { transform: perspective(700px) rotateY(90deg); } to { transform: perspective(700px) rotateY(0); } }
 
   details summary {
-    cursor: pointer;
-    padding: 10px;
-    border: 1px solid var(--line);
-    background: var(--bg-elev);
-    font-size: 0.8rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    list-style: none;
+    cursor: pointer; padding: 10px; border: 1px solid var(--line); background: var(--bg-elev);
+    font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; list-style: none;
   }
-
   details summary::-webkit-details-marker { display: none; }
 
   .dock {
-    margin-top: auto;
-    position: sticky;
-    bottom: 0;
+    margin-top: auto; position: sticky; bottom: 0;
     padding: 14px 0 calc(14px + env(safe-area-inset-bottom));
-    background: var(--bg);
-    border-top: 1px solid var(--line-strong);
+    background: var(--bg); border-top: 1px solid var(--line-strong);
   }
+  .wait { color: var(--mut); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; margin: 8px; }
 
-  .wait {
-    color: var(--mut);
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin: 8px;
-  }
-
-  #gear {
-    position: relative;
-    margin: 0;
-  }
-
+  #gear { position: relative; margin: 0; }
   #gear summary {
-    padding: 6px 10px;
-    border: 1px solid var(--line-strong);
-    background: var(--surface);
-    color: var(--ink);
-    font: 800 0.7rem/1 "JetBrains Mono", monospace;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    padding: 6px 10px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+    font: 800 0.7rem/1 "JetBrains Mono", monospace; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
   }
-
-  #gear summary:hover {
-    background: var(--ink);
-    color: var(--bg);
-  }
-
+  #gear summary:hover { background: var(--ink); color: var(--bg); }
   #panel {
-    position: absolute;
-    right: 0;
-    top: calc(100% + 6px);
-    width: 240px;
-    padding: 14px;
-    background: var(--bg);
-    border: 1px solid var(--line-strong);
-    text-align: center;
-    z-index: 20;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before { animation: none !important; transition: none !important; }
+    position: absolute; right: 0; top: calc(100% + 6px); width: 260px; padding: 14px;
+    background: var(--bg); border: 1px solid var(--line-strong); text-align: center; z-index: 20;
   }
 </style>
 </head>
@@ -467,7 +365,7 @@
   <div class="topbar">
     <span class="badge-live">Dossier #UC-04</span>
     <div class="topbar-right">
-      <button type="button" class="icon-btn" id="themeToggle" aria-label="Changer de thème">☀ Papier</button>
+      <button type="button" class="icon-btn" id="themeToggle">☀ Papier</button>
       <details id="gear" hidden>
         <summary aria-label="Réglages">Menu</summary>
         <div id="panel"></div>
@@ -488,7 +386,7 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase
 import {getAuth,signInAnonymously,setPersistence,browserSessionPersistence} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getDatabase,ref,set,get,update,onValue} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-// Gestion du thème (Sombre par défaut, switch vers Papier blanc)
+// Thème (Sombre par défaut + switch Papier)
 const themeBtn = document.getElementById("themeToggle");
 const themeMeta = document.getElementById("theme-color-meta");
 const applyTheme = t => {
@@ -498,10 +396,7 @@ const applyTheme = t => {
   if (themeMeta) themeMeta.content = t === "dark" ? "#0c0c0c" : "#f4f2ed";
 };
 applyTheme(localStorage.getItem("uc-theme") === "light" ? "light" : "dark");
-themeBtn.onclick = () => {
-  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  applyTheme(next);
-};
+themeBtn.onclick = () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
 
 const firebaseConfig = {
   apiKey: "AIzaSyAEqiFHkI02Utw2Mq_vNCklNWw3mUNycQE",
@@ -513,43 +408,143 @@ const firebaseConfig = {
   appId: "1:313524556965:web:2f0a66d46a4624b8f0294c"
 };
 
+const FALLBACK_BASE_PAIRS = [
+  { word1: "Enies Lobby", word2: "Marineford", category: "Lieu" },
+  { word1: "Poudlard", word2: "Pré-au-Lard", category: "Lieu" },
+  { word1: "Orochimaru", word2: "Jiraya", category: "Personnage" },
+  { word1: "Death Note", word2: "Bakuman", category: "Manga" },
+  { word1: "Chat", word2: "Tigre", category: "Animaux" },
+  { word1: "Plage", word2: "Piscine", category: "Lieu" },
+  { word1: "Café", word2: "Thé", category: "Boisson" }
+];
+
 const app = document.getElementById("app"), $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const shuffle = a => { for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
-let db, uid, code, data = {}, stops = [], isHost = false, last = "", choice = null, busy = false;
+
+let db, uid, code, data = {}, stops = [], isHost = false, last = "", choice = null, lastPhaseSeen = null, busy = false;
+let lobbyTab = "game"; // "game" | "cats"
+let basePairs = [...FALLBACK_BASE_PAIRS];
+let customPairs = loadCustomPairs();
+let enabledCats = loadEnabledCats();
+
 const path = p => ref(db, `rooms/${code}/${p}`);
 const save = obj => update(ref(db, `rooms/${code}`), obj).catch(e => alert("Erreur : " + e.message));
+const inviteUrl = roomCode => {
+  const u = new URL(window.location.href);
+  u.searchParams.set("room", roomCode);
+  return u.toString();
+};
+
+function sanitizePairs(raw) {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .map(item => ({
+      word1: String(item?.word1 ?? "").trim(),
+      word2: String(item?.word2 ?? "").trim(),
+      category: String(item?.category ?? "Divers").trim() || "Divers"
+    }))
+    .filter(p => p.word1 && p.word2);
+}
+function loadCustomPairs() {
+  try { return sanitizePairs(JSON.parse(localStorage.getItem("uc-custom-pairs") || "[]")); }
+  catch { return []; }
+}
+function loadEnabledCats() {
+  try { return JSON.parse(localStorage.getItem("uc-enabled-cats") || "null"); }
+  catch { return null; }
+}
+function saveEnabledCats() {
+  localStorage.setItem("uc-enabled-cats", JSON.stringify(enabledCats));
+}
+function groupByCategory(pairs) {
+  const map = new Map();
+  for (const p of pairs) {
+    if (!map.has(p.category)) map.set(p.category, []);
+    map.get(p.category).push(p);
+  }
+  return [...map.entries()].sort((a,b) => a[0].localeCompare(b[0], "fr"));
+}
+function ensureCatsInit() {
+  if (!enabledCats) enabledCats = { base: {}, custom: {} };
+  enabledCats.base ??= {};
+  enabledCats.custom ??= {};
+  for (const [cat] of groupByCategory(basePairs)) {
+    if (enabledCats.base[cat] === undefined) enabledCats.base[cat] = true;
+  }
+  for (const [cat] of groupByCategory(customPairs)) {
+    if (enabledCats.custom[cat] === undefined) enabledCats.custom[cat] = true;
+  }
+  saveEnabledCats();
+}
+async function loadBaseJson() {
+  try {
+    const res = await fetch("./words.json", { cache: "no-store" });
+    if (res.ok) {
+      const parsed = sanitizePairs(await res.json());
+      if (parsed.length) basePairs = parsed;
+    }
+  } catch { /* garde FALLBACK_BASE_PAIRS */ }
+  ensureCatsInit();
+}
 
 try {
+  await loadBaseJson();
   const fb = initializeApp(firebaseConfig), auth = getAuth(fb);
   db = getDatabase(fb);
   await setPersistence(auth, browserSessionPersistence);
   uid = (await signInAnonymously(auth)).user.uid;
-  code = sessionStorage.getItem("code");
-  code ? await listen() : home();
+
+  const urlRoom = (new URLSearchParams(window.location.search).get("room") || "").trim().toUpperCase();
+  const savedCode = sessionStorage.getItem("code");
+
+  if (urlRoom && /^[A-Z0-9]{5}$/.test(urlRoom) && savedCode !== urlRoom) {
+    home(urlRoom);
+  } else if (savedCode) {
+    code = savedCode;
+    await listen();
+  } else {
+    home("");
+  }
 } catch (e) { app.textContent = "Connexion impossible : " + e.message; }
 
-function home(){
-  app.innerHTML = `<input id="name" maxlength="20" placeholder="Nom de code / Pseudo">
-    <button id="create">Ouvrir un salon</button>
-    <input id="code" maxlength="5" placeholder="Code du salon (5 car.)">
-    <button class="alt" id="join">Rejoindre le dossier</button>`;
+function home(presetRoom = ""){
+  const cachedPseudo = localStorage.getItem("uc-pseudo") || "";
+  const isInvite = Boolean(presetRoom);
+  app.innerHTML = `
+    ${isInvite ? `<p class="sub-meta">Invitation directe — Salon <strong style="color:var(--accent)">${esc(presetRoom)}</strong></p>` : ""}
+    <input id="name" maxlength="20" placeholder="Ton pseudo" value="${esc(cachedPseudo)}">
+    ${isInvite
+      ? `<input id="code" maxlength="5" value="${esc(presetRoom)}" readonly>
+         <button id="join">Rejoindre le salon</button>
+         <button class="alt" id="create">Créer un autre salon</button>`
+      : `<button id="create">Créer un salon</button>
+         <input id="code" maxlength="5" placeholder="Code du salon (5 car.)">
+         <button class="alt" id="join">Rejoindre</button>`
+    }`;
   $("create").onclick = () => enter(true);
   $("join").onclick = () => enter(false);
 }
+
 async function enter(creating){
-  const name = $("name").value.trim();
-  if (!name) return alert("Choisis un pseudo.");
+  const pseudo = $("name").value.trim();
+  if (!pseudo) return alert("Choisis un pseudo.");
+  localStorage.setItem("uc-pseudo", pseudo);
+
   code = creating ? Math.random().toString(36).slice(2,7).toUpperCase() : $("code").value.trim().toUpperCase();
   if (!/^[A-Z0-9]{5}$/.test(code)) return alert("Le code fait 5 caractères.");
   try {
     if (creating) { await set(path("host"), uid); await set(path("state"), {phase:"lobby"}); }
     else if (!(await get(path("host"))).exists()) return alert("Salon introuvable.");
-    await set(path("players/"+uid), {name});
+    await set(path("players/"+uid), {name: pseudo});
     sessionStorage.setItem("code", code);
+    const u = new URL(window.location.href);
+    u.searchParams.set("room", code);
+    history.replaceState(null, "", u.toString());
     await listen();
   } catch (e) { alert("Erreur : " + e.message); }
 }
+
 async function listen(){
   isHost = (await get(path("host"))).val() === uid;
   const keys = ["state","players","cards","picked","ready","voted","guess"];
@@ -560,11 +555,62 @@ async function listen(){
 const name = id => esc(data.players?.[id]?.name || "Parti");
 const alive = () => data.state.ids.filter(id => !data.state.out?.[id]);
 const host = html => isHost ? html : `<p class="wait">En attente de l’hôte…</p>`;
-
 const rank = r => ["Civil","Mr. White","Undercover"].indexOf(r);
+
+function renderCategoriesTab() {
+  ensureCatsInit();
+  const baseGroups = groupByCategory(basePairs);
+  const customGroups = groupByCategory(customPairs);
+  const activeCount =
+    basePairs.filter(p => enabledCats.base[p.category] !== false).length +
+    customPairs.filter(p => enabledCats.custom[p.category] !== false).length;
+
+  const renderList = (sourceKey, groups) => {
+    if (!groups.length) return `<p class="wait" style="text-align:left;margin:6px 0">Aucune paire dans cette source.</p>`;
+    return groups.map(([cat, list]) => {
+      const checked = enabledCats[sourceKey][cat] !== false;
+      return `<label class="cat-row">
+        <span class="cat-left">
+          <span>${esc(cat)}</span>
+          <span class="cat-count">(${list.length} paire${list.length > 1 ? "s" : ""})</span>
+        </span>
+        <input type="checkbox" data-cat-source="${sourceKey}" data-cat-name="${esc(cat)}" ${checked ? "checked" : ""}>
+      </label>`;
+    }).join("");
+  };
+
+  return `
+    <p class="sub-meta" style="text-align:left">Paires actives pour la partie : <strong style="color:var(--accent)">${activeCount}</strong></p>
+
+    <div class="source-box">
+      <div class="source-head">
+        <strong>Base officielle (words.json)</strong>
+        <span class="cat-count">${basePairs.length} paires</span>
+      </div>
+      ${renderList("base", baseGroups)}
+    </div>
+
+    <div class="source-box">
+      <div class="source-head">
+        <strong>JSON importé</strong>
+        <button type="button" class="alt sm" id="clearCustomJson" ${customPairs.length ? "" : "disabled"}>Vider</button>
+      </div>
+      <input type="file" id="jsonImport" accept=".json,application/json">
+      ${renderList("custom", customGroups)}
+    </div>
+  `;
+}
+
 function render(){
   const s = data.state, players = data.players;
   if (!s || !players) return;
+
+  // Reset de la sélection de vote à chaque entrée en phase "vote" pour tous les joueurs
+  if (s.phase !== lastPhaseSeen) {
+    lastPhaseSeen = s.phase;
+    choice = null;
+  }
+
   const picked = data.picked || {}, ready = data.ready || {}, voted = data.voted || {};
   const playing = s.ids?.includes(uid), up = playing && !s.out?.[uid];
   const mine = picked[uid];
@@ -578,11 +624,23 @@ function render(){
   if (s.phase === "lobby") {
     h = `<p class="sub-meta">Code du salon</p><div class="code">${code}</div>
       <ul>${Object.keys(players).map(id => `<li><span>${name(id)}</span><span style="color:var(--mut);font-size:.7rem">CONNECTÉ</span></li>`).join("")}</ul>`;
-    h += host(`<p class="sub-meta" style="text-align:left">Paires de mots (mot1;mot2)</p>
-      <textarea id="pairs" rows="5">${esc(localStorage.getItem("pairs") || "chat;tigre\nplage;piscine\ncafé;thé")}</textarea>
-      <label>Undercovers <select id="nu"><option>1</option><option>2</option><option>3</option></select></label>
-      <label>Mr. White <select id="nw"><option>0</option><option>1</option></select></label>
-      <button id="start">Lancer la partie</button>`);
+
+    if (isHost) {
+      h += `<div class="tabs">
+        <button type="button" class="${lobbyTab === "game" ? "active" : ""}" data-tab="game">Partie</button>
+        <button type="button" class="${lobbyTab === "cats" ? "active" : ""}" data-tab="cats">Catégories</button>
+      </div>`;
+      if (lobbyTab === "game") {
+        h += `
+          <label>Undercovers <select id="nu"><option>1</option><option>2</option><option>3</option></select></label>
+          <label>Mr. White <select id="nw"><option>0</option><option>1</option></select></label>
+          <button id="start">Lancer la partie</button>`;
+      } else {
+        h += renderCategoriesTab();
+      }
+    } else {
+      h += `<p class="wait">En attente de l’hôte…</p>`;
+    }
   } else if (!playing) {
     h = `<p class="wait">Une partie est en cours. Tu joueras à la suivante.</p>`;
   } else if (s.phase === "draw") {
@@ -596,9 +654,11 @@ function render(){
       <ol>${s.order.map((id,i) => `<li class="${s.out?.[id]?"out":""}"><span>0${i+1}. ${name(id)}</span><span>${s.out?.[id]?"HS":"ACTIF"}</span></li>`).join("")}</ol>
       <details><summary>Revoir mon mot</summary><h2>${word}</h2></details>` + host(`<button id="tovote">Passer au vote</button>`);
   } else if (s.phase === "vote") {
-    const n = alive().filter(id => voted[id]).length;
-    h = `<h2>Qui éliminer ?</h2><p class="sub-meta">${n} / ${alive().length} votes enregistrés</p>`;
-    if (up && !voted[uid]) h += alive().filter(id => id !== uid).map(id =>
+    const aliveIds = alive();
+    if (choice && !aliveIds.includes(choice)) choice = null;
+    const n = aliveIds.filter(id => voted[id]).length;
+    h = `<h2>Qui éliminer ?</h2><p class="sub-meta">${n} / ${aliveIds.length} votes enregistrés</p>`;
+    if (up && !voted[uid]) h += aliveIds.filter(id => id !== uid).map(id =>
       `<button class="alt ${choice===id?"sel":""}" data-choice="${id}">${name(id)}</button>`).join("")
       + `<button id="confirm" ${choice?"":"disabled"}>Confirmer mon vote</button>`;
     else h += `<p class="wait">${up ? "Ton vote est enregistré." : "Tu es éliminé.e, tu ne votes plus."}</p>`;
@@ -619,12 +679,20 @@ function render(){
   }
   h += `<button class="alt" id="leave">Quitter</button>`;
 
+  // Menu engrenage avec lien d'invitation direct
   $("gear").hidden = false;
-  const menu = `<p class="sub-meta">Salon</p><div class="code" style="font-size:1.3rem;padding:8px 12px">${code}</div><button class="alt" id="gCopy">Copier le code</button>`
-    + (isHost && s.phase !== "lobby" ? `<button id="gRestart">Redistribuer</button><button class="alt" id="gLobby">Retour lobby</button>` : "");
+  const link = inviteUrl(code);
+  const menu = `
+    <p class="sub-meta">Salon</p>
+    <div class="code" style="font-size:1.3rem;padding:8px 12px">${code}</div>
+    <button class="alt" id="gCopy">Copier le code</button>
+    <button id="gInvite">Copier le lien d’invitation</button>
+    <div class="invite-box">${esc(link)}</div>
+    ${isHost && s.phase !== "lobby" ? `<button id="gRestart">Redistribuer</button><button class="alt" id="gLobby">Retour lobby</button>` : ""}`;
   if ($("panel").dataset.html !== menu) {
     $("panel").innerHTML = $("panel").dataset.html = menu;
     $("gCopy").onclick = () => navigator.clipboard.writeText(code).then(() => $("gCopy").textContent = "Code copié");
+    $("gInvite").onclick = () => navigator.clipboard.writeText(link).then(() => $("gInvite").textContent = "Lien copié !");
     if ($("gRestart")) {
       $("gRestart").onclick = () => { if (confirm("Redistribuer les cartes ?")) { $("gear").open = false; choice = null; start(); } };
       $("gLobby").onclick = () => { if (confirm("Arrêter la partie ?")) { $("gear").open = false; save({state:{phase:"lobby"}, ...wipe}); } };
@@ -632,9 +700,11 @@ function render(){
   }
 
   if (h !== last) {
-    const kept = ["pairs","nu","nw","guess"].map(i => [i, $(i)?.value]);
+    const kept = ["nu","nw","guess"].map(i => [i, $(i)?.value]);
     app.innerHTML = last = h;
     kept.forEach(([i,v]) => { if ($(i) && v !== undefined) $(i).value = v; });
+    if ($("nu") && localStorage.getItem("nu")) $("nu").value = localStorage.getItem("nu");
+    if ($("nw") && localStorage.getItem("nw")) $("nw").value = localStorage.getItem("nw");
     const dock = document.createElement("div"); dock.className = "dock";
     dock.append(...app.querySelectorAll(".wait,#start,#tovote,#force,#next,#after,#replay,#leave"));
     app.append(dock);
@@ -648,10 +718,43 @@ function render(){
 
 function bind(){
   const on = (i, fn) => { if ($(i)) $(i).onclick = fn; };
+  app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { lobbyTab = b.dataset.tab; last = ""; render(); });
+  app.querySelectorAll("[data-cat-source]").forEach(cb => cb.onchange = () => {
+    enabledCats[cb.dataset.catSource][cb.dataset.catName] = cb.checked;
+    saveEnabledCats();
+    last = "";
+    render();
+  });
+  if ($("jsonImport")) {
+    $("jsonImport").onchange = async e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = sanitizePairs(JSON.parse(await file.text()));
+        if (!parsed.length) return alert("JSON invalide : attends un tableau de {word1, word2, category}.");
+        customPairs = parsed;
+        localStorage.setItem("uc-custom-pairs", JSON.stringify(customPairs));
+        ensureCatsInit();
+        last = "";
+        render();
+      } catch {
+        alert("Impossible de lire ce fichier JSON.");
+      }
+    };
+  }
+  on("clearCustomJson", () => {
+    customPairs = [];
+    localStorage.removeItem("uc-custom-pairs");
+    if (enabledCats) enabledCats.custom = {};
+    saveEnabledCats();
+    last = "";
+    render();
+  });
+
   app.querySelectorAll("[data-card]").forEach(b => b.onclick = () =>
     update(ref(db, `rooms/${code}`), {["cards/"+b.dataset.card]:uid, ["picked/"+uid]:b.dataset.card})
       .catch(() => alert("Carte déjà prise, choisis-en une autre.")));
-  app.querySelectorAll("[data-choice]").forEach(b => b.onclick = () => { choice = b.dataset.choice; render(); });
+  app.querySelectorAll("[data-choice]").forEach(b => b.onclick = () => { choice = b.dataset.choice; last = ""; render(); });
   on("start", start);
   on("seen", () => save({["ready/"+uid]:true}));
   on("tovote", () => { choice = null; save({votes:null, voted:null, "state/phase":"vote"}); });
@@ -666,13 +769,22 @@ function bind(){
 const wipe = {cards:null, picked:null, ready:null, voted:null, votes:null, guess:null, deck:null, hostData:null};
 
 function start(){
-  const val = k => $(k)?.value ?? localStorage.setItem ? ($(k)?.value ?? localStorage.getItem(k)) : null;
-  ["pairs","nu","nw"].forEach(k => localStorage.setItem(k, val(k)));
-  const pairs = val("pairs").split("\n").map(l => l.split(";").map(w => w.trim())).filter(p => p.length === 2 && p[0] && p[1]);
-  const ids = Object.keys(data.players), nu = +val("nu"), nw = +val("nw");
-  if (!pairs.length) return alert("Ajoute au moins une paire : mot1;mot2");
+  ensureCatsInit();
+  const nu = +($("nu")?.value ?? localStorage.getItem("nu") ?? 1);
+  const nw = +($("nw")?.value ?? localStorage.getItem("nw") ?? 0);
+  localStorage.setItem("nu", String(nu));
+  localStorage.setItem("nw", String(nw));
+
+  const activePool = [
+    ...basePairs.filter(p => enabledCats.base[p.category] !== false),
+    ...customPairs.filter(p => enabledCats.custom[p.category] !== false)
+  ];
+  const ids = Object.keys(data.players);
+  if (!activePool.length) return alert("Active au moins une catégorie de mots dans l’onglet Catégories.");
   if (ids.length < 3 || ids.length - nu - nw <= nu + nw) return alert("Il faut au moins 3 joueurs et une majorité de civils.");
-  const [civil, under] = shuffle([...pairs[Math.floor(Math.random()*pairs.length)]]);
+
+  const pair = activePool[Math.floor(Math.random() * activePool.length)];
+  const [civil, under] = shuffle([pair.word1, pair.word2]);
   const roles = shuffle(ids.map((_,i) => i < nu ? "Undercover" : i < nu+nw ? "Mr. White" : "Civil"));
   const deck = {}, byCard = {};
   roles.forEach((r,i) => { byCard["c"+i] = r; deck["c"+i] = r === "Civil" ? civil : r === "Undercover" ? under : ""; });
