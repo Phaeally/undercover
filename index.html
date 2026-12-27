@@ -147,17 +147,6 @@
     margin: 10px 0 14px;
   }
 
-  h3 {
-    font: 800 0.85rem/1.2 "Space Grotesk", system-ui, sans-serif;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin: 16px 0 8px;
-    text-align: left;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
   label {
     display: flex;
     align-items: center;
@@ -358,7 +347,6 @@
     color: rgba(0, 0, 0, 0.62);
   }
   .flip { animation: flip 0.4s both; }
-  .flip { animation: flip 0.4s both; }
   @keyframes flip { from { transform: perspective(700px) rotateY(90deg); } to { transform: perspective(700px) rotateY(0); } }
 
   details summary {
@@ -409,10 +397,9 @@
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,signInAnonymously,setPersistence,browserSessionPersistence} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getDatabase,ref,set,get,update,onValue} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import {getAuth,signInAnonymously,setPersistence,browserLocalPersistence} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getDatabase,ref,set,get,update,onValue,onDisconnect} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-// Thème (Sombre par défaut + switch Papier)
 const themeBtn = document.getElementById("themeToggle");
 const themeMeta = document.getElementById("theme-color-meta");
 const applyTheme = t => {
@@ -434,15 +421,22 @@ const firebaseConfig = {
   appId: "1:313524556965:web:2f0a66d46a4624b8f0294c"
 };
 
-const FALLBACK_BASE_PAIRS = [
-];
+const FALLBACK_BASE_PAIRS = [];
 
 const app = document.getElementById("app"), $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const shuffle = a => { for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 
-let db, uid, code, data = {}, stops = [], isHost = false, last = "", choice = null, lastPhaseSeen = null, busy = false;
-let lobbyTab = "game"; // "game" | "cats"
+let db, uid, pid, code, data = {}, stops = [], isHost = false, last = "", choice = null, lastRoundKey = null, busy = false;
+const makePid = () => "p_" + (crypto.randomUUID ? crypto.randomUUID().slice(0, 8) : Math.random().toString(36).slice(2, 10));
+const getOrCreatePid = roomCode => {
+  const key = `uc-pid-${roomCode}`;
+  let id = localStorage.getItem(key);
+  if (!id) { id = makePid(); localStorage.setItem(key, id); }
+  return id;
+};
+
+let lobbyTab = "game";
 let basePairs = [...FALLBACK_BASE_PAIRS];
 let customPairs = loadCustomPairs();
 let enabledCats = loadEnabledCats();
@@ -504,10 +498,7 @@ function ensureCatsInit() {
 async function loadBaseJson() {
   try {
     const res = await fetch("./words.json", { cache: "no-store" });
-    if (res.ok) {
-      const parsed = sanitizePairs(await res.json());
-      basePairs = parsed;
-    }
+    if (res.ok) basePairs = sanitizePairs(await res.json());
   } catch {
     basePairs = [...FALLBACK_BASE_PAIRS];
   }
@@ -518,16 +509,18 @@ try {
   await loadBaseJson();
   const fb = initializeApp(firebaseConfig), auth = getAuth(fb);
   db = getDatabase(fb);
-  await setPersistence(auth, browserSessionPersistence);
+  await setPersistence(auth, browserLocalPersistence);
   uid = (await signInAnonymously(auth)).user.uid;
 
   const urlRoom = (new URLSearchParams(window.location.search).get("room") || "").trim().toUpperCase();
   const savedCode = sessionStorage.getItem("code");
 
   if (urlRoom && /^[A-Z0-9]{5}$/.test(urlRoom) && savedCode !== urlRoom) {
+    pid = getOrCreatePid(urlRoom);
     home(urlRoom);
   } else if (savedCode) {
     code = savedCode;
+    pid = getOrCreatePid(code);
     await listen();
   } else {
     home("");
@@ -560,9 +553,10 @@ async function enter(creating){
   code = creating ? Math.random().toString(36).slice(2,7).toUpperCase() : $("code").value.trim().toUpperCase();
   if (!/^[A-Z0-9]{5}$/.test(code)) return alert("Le code fait 5 caractères.");
   try {
+    pid = getOrCreatePid(code);
     if (creating) { await set(path("host"), uid); await set(path("state"), {phase:"lobby"}); }
     else if (!(await get(path("host"))).exists()) return alert("Salon introuvable.");
-    await set(path("players/"+uid), {name: pseudo});
+    await update(path("players/" + uid), { name: pseudo, pid, online: true, lastSeen: Date.now() });
     sessionStorage.setItem("code", code);
     const u = new URL(window.location.href);
     u.searchParams.set("room", code);
@@ -572,14 +566,24 @@ async function enter(creating){
 }
 
 async function listen(){
-  isHost = (await get(path("host"))).val() === uid;
+  stops.forEach(stop => stop());
+  stops = [];
+  const hostVal = (await get(path("host"))).val();
+  isHost = hostVal === uid;
   const keys = ["state","players","cards","picked","ready","voted","guess"];
   if (isHost) keys.push("votes");
   stops = keys.map(k => onValue(path(k), s => { data[k] = s.val(); render(); }));
+
+  stops.push(onValue(ref(db, ".info/connected"), async s => {
+    if (!s.val()) return;
+    const me = path("players/" + uid);
+    await onDisconnect(me).update({ online: false, lastSeen: Date.now() });
+    await update(me, { online: true, lastSeen: Date.now() });
+  }));
 }
 
 const name = id => esc(data.players?.[id]?.name || "Parti");
-const alive = () => data.state.ids.filter(id => !data.state.out?.[id]);
+const alive = () => (data.state.ids || []).filter(id => !data.state.out?.[id]);
 const host = html => isHost ? html : `<p class="wait">En attente de l’hôte…</p>`;
 const rank = r => ["Civil","Mr. White","Undercover"].indexOf(r);
 
@@ -592,7 +596,7 @@ function renderCategoriesTab() {
     customPairs.filter(p => enabledCats.custom[p.category] !== false).length;
 
   const renderList = (sourceKey, groups, emptyMsg) => {
-  if (!groups.length) return `<p class="wait" style="text-align:left;margin:6px 0">${emptyMsg}</p>`;
+    if (!groups.length) return `<p class="wait" style="text-align:left;margin:6px 0">${emptyMsg}</p>`;
     return groups.map(([cat, list]) => {
       const checked = enabledCats[sourceKey][cat] !== false;
       return `<label class="cat-row">
@@ -613,7 +617,7 @@ function renderCategoriesTab() {
         <strong>Base officielle (words.json)</strong>
         <span class="cat-count">${basePairs.length} paires</span>
       </div>
-      ${renderList("base", baseGroups)}
+      ${renderList("base", baseGroups, "Aucune paire chargée depuis words.json.")}
     </div>
 
     <div class="source-box">
@@ -622,7 +626,7 @@ function renderCategoriesTab() {
         <button type="button" class="alt sm" id="clearCustomJson" ${customPairs.length ? "" : "disabled"}>Vider</button>
       </div>
       <input type="file" id="jsonImport" accept=".json,application/json">
-      ${renderList("custom", customGroups)}
+      ${renderList("custom", customGroups, "Aucune paire dans ce JSON.")}
     </div>
   `;
 }
@@ -631,9 +635,9 @@ function render(){
   const s = data.state, players = data.players;
   if (!s || !players) return;
 
-  // Reset de la sélection de vote à chaque entrée en phase "vote" pour tous les joueurs
-  if (s.phase !== lastPhaseSeen) {
-    lastPhaseSeen = s.phase;
+  const roundKey = `${s.phase}:${s.round || 0}:${s.game || 0}`;
+  if (roundKey !== lastRoundKey) {
+    lastRoundKey = roundKey;
     choice = null;
   }
 
@@ -653,7 +657,10 @@ function render(){
 
   if (s.phase === "lobby") {
     h = `<p class="sub-meta">Code du salon</p><div class="code">${code}</div>
-      <ul>${Object.keys(players).map(id => `<li><span>${name(id)}</span><span style="color:var(--mut);font-size:.7rem">CONNECTÉ</span></li>`).join("")}</ul>`;
+      <ul>${Object.keys(players).map(id => {
+        const online = players[id]?.online !== false;
+        return `<li class="${online ? "" : "out"}"><span>${name(id)}</span><span style="color:var(--mut);font-size:.7rem">${online ? "CONNECTÉ" : "PARTI"}</span></li>`;
+      }).join("")}</ul>`;
 
     if (isHost) {
       h += `<div class="tabs">
@@ -681,7 +688,7 @@ function render(){
       `<li><span>${name(id)}</span><span>${ready[id] ? "PRÊT" : "EN COURS"}</span></li>`).join("")}</ul>`;
   } else if (s.phase === "words") {
     h = `<h2>Tour de parole</h2>
-      <ol>${s.order.map((id,i) => `<li class="${s.out?.[id]?"out":""}"><span>0${i+1}. ${name(id)}</span><span>${s.out?.[id]?"HS":"ACTIF"}</span></li>`).join("")}</ol>
+      <ol>${(s.order || []).map((id,i) => `<li class="${s.out?.[id]?"out":""}"><span>0${i+1}. ${name(id)}</span><span>${s.out?.[id]?"HS":"ACTIF"}</span></li>`).join("")}</ol>
       <details><summary>Revoir mon mot</summary>${wordCardHtml}</details>` + host(`<button id="tovote">Passer au vote</button>`);
   } else if (s.phase === "vote") {
     const aliveIds = alive();
@@ -695,7 +702,7 @@ function render(){
     if (isHost) h += `<button class="alt" id="force">Forcer le décompte</button>`;
   } else if (s.phase === "result") {
     h = `<h2>${s.eliminated ? name(s.eliminated)+" est éliminé.e" : "Égalité — nouveau vote"}</h2>
-      <ul>${s.tally.map(([id,n]) => `<li class="${id===s.eliminated?"top":""}"><span>${name(id)}</span><span>${n} vote(s)</span></li>`).join("")}</ul>`
+      <ul>${(s.tally || []).map(([id,n]) => `<li class="${id===s.eliminated?"top":""}"><span>${name(id)}</span><span>${n} vote(s)</span></li>`).join("")}</ul>`
       + host(`<button id="next">Continuer</button>`);
   } else if (s.phase === "reveal") {
     h = `<h2 class="flip">${name(s.eliminated)} ${s.role === "Civil" ? "n’était pas un imposteur" : "était un imposteur : "+s.role}</h2>`;
@@ -703,13 +710,12 @@ function render(){
     if (s.role === "Mr. White" && data.guess) h += `<p>Proposition : ${esc(data.guess)}</p>`;
     h += host(`<button id="after">Continuer</button>`);
   } else if (s.phase === "end") {
-    h = `<h2>${esc(s.winner)}</h2><div class="grid">${[...s.ids].sort((a,b) => rank(s.roles[a]) - rank(s.roles[b])).map((id,i) =>
+    h = `<h2>${esc(s.winner)}</h2><div class="grid">${[...(s.ids || [])].sort((a,b) => rank(s.roles[a]) - rank(s.roles[b])).map((id,i) =>
       `<div class="card flip ${s.roles[id]==="Civil"?"":"bad"}" style="animation-delay:${i*.2}s"><small>${name(id)}</small><span>${esc(s.words?.[id] || "")}</span><small>${s.roles[id]}</small></div>`).join("")}</div>`
       + host(`<button id="replay">Rejouer avec la même équipe</button>`);
   }
   h += `<button class="alt" id="leave">Quitter</button>`;
 
-  // Menu engrenage avec lien d'invitation direct
   $("gear").hidden = false;
   const link = inviteUrl(code);
   const menu = `
@@ -741,8 +747,8 @@ function render(){
     bind();
   }
   if (isHost && !busy) {
-    if (s.phase === "draw" && s.ids.every(id => ready[id])) toWords();
-    if (s.phase === "vote" && alive().every(id => voted[id] && data.votes?.[id])) count();
+    if (s.phase === "draw" && (s.ids || []).length > 0 && s.ids.every(id => ready[id])) toWords();
+    if (s.phase === "vote" && alive().length > 0 && alive().every(id => voted[id] && data.votes?.[id] !== undefined)) count();
   }
 }
 
@@ -787,18 +793,37 @@ function bind(){
   app.querySelectorAll("[data-choice]").forEach(b => b.onclick = () => { choice = b.dataset.choice; last = ""; render(); });
   on("start", start);
   on("seen", () => save({["ready/"+uid]:true}));
-  on("tovote", () => { choice = null; save({votes:null, voted:null, "state/phase":"vote"}); });
+  on("tovote", () => { choice = null; save(resetRoundVotes({ "state/phase": "vote" })); });
   on("confirm", () => save({["votes/"+uid]:choice, ["voted/"+uid]:true}));
   on("force", count);
   on("next", next);
   on("send", () => save({guess: $("guess").value.trim()}));
   on("after", after);
   on("replay", () => save({state:{phase:"lobby"}, ...wipe}));
-  on("leave", async () => { stops.forEach(x => x()); await set(path("players/"+uid), null); sessionStorage.removeItem("code"); location.reload(); });
+  on("leave", async () => {
+    stops.forEach(x => x());
+    await update(path("players/" + uid), { online: false, lastSeen: Date.now() });
+    sessionStorage.removeItem("code");
+    location.reload();
+  });
 }
-const wipe = {cards:null, picked:null, ready:null, voted:null, votes:null, guess:null, deck:null, hostData:null};
 
-function start(){
+const wipe = {
+  picked: null, ready: null, voted: null,
+  votes: null, tally: null, eliminated: null, guess: null, deck: null, hostData: null
+};
+const resetRoundVotes = extra => ({
+  votes: null,
+  voted: null,
+  "state/tally": null,
+  "state/eliminated": null,
+  "state/role": null,
+  guess: null,
+  "state/round": Date.now(),
+  ...extra
+});
+
+async function start(){
   ensureCatsInit();
   const nu = +($("nu")?.value ?? localStorage.getItem("nu") ?? 1);
   const nw = +($("nw")?.value ?? localStorage.getItem("nw") ?? 0);
@@ -809,7 +834,9 @@ function start(){
     ...basePairs.filter(p => enabledCats.base[p.category] !== false),
     ...customPairs.filter(p => enabledCats.custom[p.category] !== false)
   ];
-  const ids = Object.keys(data.players);
+  const ids = Object.entries(data.players || {})
+    .filter(([, p]) => p?.online !== false)
+    .map(([id]) => id);
   if (!activePool.length) return alert("Active au moins une catégorie de mots dans l’onglet Catégories.");
   if (ids.length < 3 || ids.length - nu - nw <= nu + nw) return alert("Il faut au moins 3 joueurs et une majorité de civils.");
 
@@ -819,7 +846,8 @@ function start(){
     { word: pair.word2, univers: pair.univers2 }
   ]);
   const roles = shuffle(ids.map((_,i) => i < nu ? "Undercover" : i < nu+nw ? "Mr. White" : "Civil"));
-  const deck = {}, byCard = {};
+  const deck = {}, byCard = {}, clearCards = {};
+  Object.keys(data.cards || {}).forEach(k => { clearCards["cards/" + k] = null; });
   roles.forEach((r,i) => {
     byCard["c"+i] = r;
     deck["c"+i] = r === "Civil"
@@ -828,8 +856,9 @@ function start(){
         ? underEntry
         : { word: "", univers: "" };
   });
-  save({
+  await save({
     ...wipe,
+    ...clearCards,
     deck,
     hostData: { roles: byCard, civil: civilEntry.word, under: underEntry.word },
     state: { phase: "draw", game: Date.now(), ids, order: shuffle([...ids]) }
@@ -838,33 +867,60 @@ function start(){
 const secret = async () => (await get(path("hostData"))).val();
 
 async function toWords(){
+  if (busy || data.state?.phase !== "draw") return;
   busy = true;
   const h = await secret(), order = [...data.state.order];
   while (h.roles[data.picked[order[0]]] === "Mr. White") order.push(order.shift());
-  await save({"state/phase":"words", "state/order":order});
+  await save({"state/phase":"words", "state/order":order, "state/round":Date.now()});
   busy = false;
 }
 async function count(){
+  if (busy || data.state?.phase !== "vote") return;
   busy = true;
-  const tally = alive().map(id => [id, Object.values(data.votes || {}).filter(v => v === id).length]).sort((a,b) => b[1]-a[1]);
-  const eliminated = tally[0][1] > 0 && tally[0][1] > tally[1][1] ? tally[0][0] : null;
-  await save({"state/phase":"result", "state/tally":tally, "state/eliminated":eliminated});
+  const votesObj = data.votes || {};
+  const tally = alive()
+    .map(id => [id, Object.values(votesObj).filter(v => v === id).length])
+    .sort((a,b) => b[1]-a[1]);
+  const eliminated = tally[0] && tally[0][1] > 0 && tally[0][1] > (tally[1]?.[1] ?? 0) ? tally[0][0] : null;
+  await save({"state/phase":"result", "state/tally":tally, "state/eliminated":eliminated, "state/round":Date.now()});
   busy = false;
 }
 async function next(){
+  if (busy) return;
+  busy = true;
   const id = data.state.eliminated;
-  if (!id) { choice = null; return save({votes:null, voted:null, "state/phase":"vote"}); }
+  if (!id) {
+    choice = null;
+    await save(resetRoundVotes({ "state/phase": "vote" }));
+    busy = false;
+    return;
+  }
   const h = await secret();
-  save({"state/phase":"reveal", "state/role":h.roles[data.picked[id]], ["state/out/"+id]:true, guess:null});
+  await save({
+    votes: null,
+    voted: null,
+    guess: null,
+    "state/phase": "reveal",
+    "state/role": h.roles[data.picked[id]],
+    ["state/out/" + id]: true,
+    "state/round": Date.now()
+  });
+  busy = false;
 }
 async function after(){
+  if (busy) return;
+  busy = true;
   const h = await secret(), s = data.state;
   const roles = Object.fromEntries(s.ids.map(id => [id, h.roles[data.picked[id]]]));
   const left = alive(), bad = left.filter(id => roles[id] !== "Civil").length;
   const norm = t => t.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
   const winner = s.role === "Mr. White" && data.guess && norm(data.guess) === norm(h.civil) ? "Mr. White a trouvé le mot et gagne !"
     : !bad ? "Les civils gagnent !" : left.length <= 2 ? "Les imposteurs gagnent !" : null;
-  save(winner ? {"state/phase":"end", "state/winner":winner, "state/roles":roles, "state/words":Object.fromEntries(s.ids.map(id => [id, roles[id] === "Civil" ? h.civil : roles[id] === "Undercover" ? h.under : "Aucun mot"]))} : {"state/phase":"words", guess:null});
+  await save(winner
+    ? {"state/phase":"end", "state/winner":winner, "state/roles":roles, "state/words":Object.fromEntries(s.ids.map(id => [id, roles[id] === "Civil" ? h.civil : roles[id] === "Undercover" ? h.under : "Aucun mot"]))}
+    : resetRoundVotes({ "state/phase": "words" })
+  );
+  busy = false;
 }
 </script>
 </body>
