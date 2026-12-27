@@ -1,0 +1,2515 @@
+[
+  {
+    "word1": "Denji",
+    "univers1": "Chainsaw Man",
+    "word2": "Power",
+    "univers2": "Chainsaw Man",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Sakura",
+    "univers1": "Naruto",
+    "word2": "Hinata",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Erza",
+    "univers1": "Fairy Tail",
+    "word2": "Mirajane",
+    "univers2": "Fairy Tail",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Mahoraga",
+    "univers1": "Jujutsu Kaisen",
+    "word2": "Sukuna",
+    "univers2": "Jujutsu Kaisen",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Ponyo",
+    "univers1": "Ghibli",
+    "word2": "Totoro",
+    "univers2": "Ghibli",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Franky",
+    "univers1": "One Piece",
+    "word2": "Brook",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Neji",
+    "univers1": "Naruto",
+    "word2": "Hinata",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Titan Marteau",
+    "univers1": "L'Attaque des Titans",
+    "word2": "Titan Fondateur",
+    "univers2": "L'Attaque des Titans",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Wrath",
+    "univers1": "Fullmetal Alchemist",
+    "word2": "Greed",
+    "univers2": "Fullmetal Alchemist",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Geto",
+    "univers1": "Jujutsu Kaisen",
+    "word2": "Gojo",
+    "univers2": "Jujutsu Kaisen",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Byakuya",
+    "univers1": "Bleach",
+    "word2": "Rukia",
+    "univers2": "Bleach",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Kokushibo",
+    "univers1": "Demon Slayer",
+    "word2": "Muzan",
+    "univers2": "Demon Slayer",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Saitama",
+    "univers1": "One Punch Man",
+    "word2": "Krilin",
+    "univers2": "Dragon Ball",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Tsukishima",
+    "univers1": "Haikyu!!",
+    "word2": "Kuroo",
+    "univers2": "Haikyu!!",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Saitama",
+    "univers1": "One Punch Man",
+    "word2": "Goku",
+    "univers2": "Dragon Ball",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Zoro",
+    "univers1": "One Piece",
+    "word2": "Luffy",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Hueco Mundo",
+    "univers1": "Bleach",
+    "word2": "Soul Society",
+    "univers2": "Bleach",
+    "category": "Lieu"
+  },
+  {
+    "word1": "Natsu",
+    "univers1": "Fairy Tail",
+    "word2": "Gray",
+    "univers2": "Fairy Tail",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Big Mom",
+    "univers1": "One Piece",
+    "word2": "Kaido",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Luffy",
+    "univers1": "One Piece",
+    "word2": "Goku",
+    "univers2": "Dragon Ball",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Shikai",
+    "univers1": "Bleach",
+    "word2": "Bankai",
+    "univers2": "Bleach",
+    "category": "Technique"
+  },
+  {
+    "word1": "Sanji",
+    "univers1": "One Piece",
+    "word2": "Zoro",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Naruto",
+    "univers1": "Naruto",
+    "word2": "Boruto",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Doflamingo",
+    "univers1": "One Piece",
+    "word2": "Crocodile",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Livaï",
+    "univers1": "L'Attaque des Titans",
+    "word2": "Erwin",
+    "univers2": "L'Attaque des Titans",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Dr Vegapunk",
+    "univers1": "One Piece",
+    "word2": "Dr Gero",
+    "univers2": "Dragon Ball",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Obito",
+    "univers1": "Naruto",
+    "word2": "Kakashi",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Aki",
+    "univers1": "Chainsaw Man",
+    "word2": "Denji",
+    "univers2": "Chainsaw Man",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Cell",
+    "univers1": "Dragon Ball",
+    "word2": "Freezer",
+    "univers2": "Dragon Ball",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Naruto",
+    "univers1": "Naruto",
+    "word2": "Luffy",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Shadow",
+    "univers1": "Sonic",
+    "word2": "Mewtwo",
+    "univers2": "Pokémon",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Shadow",
+    "univers1": "Sonic",
+    "word2": "Sonic",
+    "univers2": "Sonic",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Sonic",
+    "univers1": "Sonic",
+    "word2": "Knuckles",
+    "univers2": "Sonic",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Superman",
+    "univers1": "DC Comics",
+    "word2": "Goku",
+    "univers2": "Dragon Ball",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Bakugo",
+    "univers1": "My Hero Academia",
+    "word2": "Reze",
+    "univers2": "Chainsaw Man",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Cell",
+    "univers1": "Dragon Ball",
+    "word2": "Metal Sonic",
+    "univers2": "Sonic",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Metal Sonic",
+    "univers1": "Sonic",
+    "word2": "Sonic",
+    "univers2": "Sonic",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Sacha",
+    "univers1": "Pokémon",
+    "word2": "Yugi",
+    "univers2": "Yu-Gi-Oh!",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Hulk",
+    "univers1": "Marvel",
+    "word2": "Godzilla",
+    "univers2": "Godzilla",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Izuku",
+    "univers1": "My Hero Academia",
+    "word2": "Miles Morales",
+    "univers2": "Marvel",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Tom",
+    "univers1": "Tom et Jerry",
+    "word2": "Jerry",
+    "univers2": "Tom et Jerry",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Tom",
+    "univers1": "Tom et Jerry",
+    "word2": "Wile E. Coyote",
+    "univers2": "Looney Tunes",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Bugs Bunny",
+    "univers1": "Looney Tunes",
+    "word2": "Daffy Duck",
+    "univers2": "Looney Tunes",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Master Chief",
+    "univers1": "Halo",
+    "word2": "Doom Slayer",
+    "univers2": "Doom",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Bowser",
+    "univers1": "Mario",
+    "word2": "Eggman",
+    "univers2": "Sonic",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Shigaraki",
+    "univers1": "My Hero Academia",
+    "word2": "Mahito",
+    "univers2": "Jujutsu Kaisen",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Barry Allen",
+    "univers1": "DC Comics",
+    "word2": "Wally West",
+    "univers2": "DC Comics",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Barry Allen",
+    "univers1": "DC Comics",
+    "word2": "Reverse Flash",
+    "univers2": "DC Comics",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Flash",
+    "univers1": "DC Comics",
+    "word2": "Quicksilver",
+    "univers2": "Marvel",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Quicksilver",
+    "univers1": "Marvel",
+    "word2": "Flèche",
+    "univers2": "Les Indestructibles",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Gandalf",
+    "univers1": "Le Seigneur des anneaux",
+    "word2": "Saroumane",
+    "univers2": "Le Seigneur des anneaux",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Gandalf",
+    "univers1": "Le Seigneur des anneaux",
+    "word2": "Dumbledore",
+    "univers2": "Harry Potter",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Dracaufeu",
+    "univers1": "Pokémon",
+    "word2": "Rathalos",
+    "univers2": "Monster Hunter",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Ghost Rider",
+    "univers1": "Marvel",
+    "word2": "Spawn",
+    "univers2": "Spawn",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Kratos",
+    "univers1": "God of War",
+    "word2": "Asura",
+    "univers2": "Asura's Wrath",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Superman",
+    "univers1": "DC Comics",
+    "word2": "Omni-Man",
+    "univers2": "Invincible",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Mewtwo",
+    "univers1": "Pokémon",
+    "word2": "Freezer",
+    "univers2": "Dragon Ball",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Ratchet",
+    "univers1": "Ratchet & Clank",
+    "word2": "Jak",
+    "univers2": "Jak and Daxter",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Optimus Prime",
+    "univers1": "Transformers",
+    "word2": "Megatron",
+    "univers2": "Transformers",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Omni-Man",
+    "univers1": "Invincible",
+    "word2": "Goku",
+    "univers2": "Dragon Ball",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Iron Man",
+    "univers1": "Marvel",
+    "word2": "Batman",
+    "univers2": "DC Comics",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Broly",
+    "univers1": "Dragon Ball",
+    "word2": "Hulk",
+    "univers2": "Marvel",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Mario",
+    "univers1": "Mario",
+    "word2": "Sonic",
+    "univers2": "Sonic",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Bowser",
+    "univers1": "Mario",
+    "word2": "Ganondorf",
+    "univers2": "The Legend of Zelda",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Gon",
+    "univers1": "Hunter x Hunter",
+    "word2": "Izuku",
+    "univers2": "My Hero Academia",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Deadpool",
+    "univers1": "Marvel",
+    "word2": "Deathstroke",
+    "univers2": "DC Comics",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Green Arrow",
+    "univers1": "DC Comics",
+    "word2": "Hawkeye",
+    "univers2": "Marvel",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Mega Man",
+    "univers1": "Mega Man",
+    "word2": "Astro Boy",
+    "univers2": "Astro Boy",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Zelda",
+    "univers1": "The Legend of Zelda",
+    "word2": "Peach",
+    "univers2": "Mario",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Flash",
+    "univers1": "DC Comics",
+    "word2": "Sonic",
+    "univers2": "Sonic",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Darkseid",
+    "univers1": "DC Comics",
+    "word2": "Doomsday",
+    "univers2": "DC Comics",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Les 7 Dragon Balls",
+    "univers1": "Dragon Ball",
+    "word2": "Les 6 pierres d'infinité",
+    "univers2": "Marvel",
+    "category": "Objet"
+  },
+  {
+    "word1": "Iron Man",
+    "univers1": "Marvel",
+    "word2": "Lex Luthor",
+    "univers2": "DC Comics",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Rick Sanchez",
+    "univers1": "Rick et Morty",
+    "word2": "Le Docteur",
+    "univers2": "Doctor Who",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Gaara",
+    "univers1": "Naruto",
+    "word2": "Toph Beifong",
+    "univers2": "Avatar",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Starkiller",
+    "univers1": "Star Wars",
+    "word2": "Luke Skywalker",
+    "univers2": "Star Wars",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Kirby",
+    "univers1": "Kirby",
+    "word2": "Majin Buu",
+    "univers2": "Dragon Ball",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Ryu",
+    "univers1": "Street Fighter",
+    "word2": "Ken",
+    "univers2": "Street Fighter",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Dark Vador",
+    "univers1": "Star Wars",
+    "word2": "Obito",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Kirua",
+    "univers1": "Hunter x Hunter",
+    "word2": "Misaka",
+    "univers2": "A Certain Scientific Railgun",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Ant-Man",
+    "univers1": "Marvel",
+    "word2": "Atom",
+    "univers2": "DC Comics",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Batman",
+    "univers1": "DC Comics",
+    "word2": "Spider-Man",
+    "univers2": "Marvel",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Link",
+    "univers1": "The Legend of Zelda",
+    "word2": "Cloud",
+    "univers2": "Final Fantasy",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Thor",
+    "univers1": "Marvel",
+    "word2": "Ener",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Kratos",
+    "univers1": "God of War",
+    "word2": "Spawn",
+    "univers2": "Spawn",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Izuku",
+    "univers1": "My Hero Academia",
+    "word2": "Asta",
+    "univers2": "Black Clover",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Bob l'éponge",
+    "univers1": "Bob l'éponge",
+    "word2": "Aquaman",
+    "univers2": "DC Comics",
+    "category": "Personnage"
+  },
+  {
+    "word1": "James Bond",
+    "univers1": "James Bond",
+    "word2": "John Wick",
+    "univers2": "John Wick",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Kenjaku",
+    "univers1": "Jujutsu Kaisen",
+    "word2": "Aizen",
+    "univers2": "Bleach",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Magneto",
+    "univers1": "Marvel",
+    "word2": "Tetsuo",
+    "univers2": "Akira",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Omni-Man",
+    "univers1": "Invincible",
+    "word2": "Homelander",
+    "univers2": "The Boys",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Tanjiro",
+    "univers1": "Demon Slayer",
+    "word2": "Jonathan Joestar",
+    "univers2": "JoJo's Bizarre Adventure",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Harley Quinn",
+    "univers1": "DC Comics",
+    "word2": "Jinx",
+    "univers2": "Arcane",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Arceus",
+    "univers1": "Pokémon",
+    "word2": "Beerus",
+    "univers2": "Dragon Ball",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Madara",
+    "univers1": "Naruto",
+    "word2": "Aizen",
+    "univers2": "Bleach",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Aang",
+    "univers1": "Avatar",
+    "word2": "Tornade",
+    "univers2": "Marvel",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Buffy",
+    "univers1": "Buffy contre les vampires",
+    "word2": "Blade",
+    "univers2": "Marvel",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Dio",
+    "univers1": "JoJo's Bizarre Adventure",
+    "word2": "Alucard",
+    "univers2": "Hellsing",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Punisher",
+    "univers1": "Marvel",
+    "word2": "John Wick",
+    "univers2": "John Wick",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Frodon",
+    "univers1": "Le Seigneur des anneaux",
+    "word2": "Sam",
+    "univers2": "Le Seigneur des anneaux",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Megamind",
+    "univers1": "Megamind",
+    "word2": "Gru",
+    "univers2": "Moi, moche et méchant",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Dark Vador",
+    "univers1": "Star Wars",
+    "word2": "Palpatine",
+    "univers2": "Star Wars",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Anakin Skywalker",
+    "univers1": "Star Wars",
+    "word2": "Luke Skywalker",
+    "univers2": "Star Wars",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Zuko",
+    "univers1": "Avatar",
+    "word2": "Roy Mustang",
+    "univers2": "Fullmetal Alchemist",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Donald",
+    "univers1": "Disney",
+    "word2": "Daffy Duck",
+    "univers2": "Looney Tunes",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Kratos",
+    "univers1": "God of War",
+    "word2": "Dante",
+    "univers2": "Devil May Cry",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Doctor Doom",
+    "univers1": "Marvel",
+    "word2": "Lex Luthor",
+    "univers2": "DC Comics",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Shadow",
+    "univers1": "Sonic",
+    "word2": "Ryuko",
+    "univers2": "Kill la Kill",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Scarlet Witch",
+    "univers1": "Marvel",
+    "word2": "Jean Grey",
+    "univers2": "Marvel",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Winter Soldier",
+    "univers1": "Marvel",
+    "word2": "Red Hood",
+    "univers2": "DC Comics",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Zuko",
+    "univers1": "Avatar",
+    "word2": "Shoto Todoroki",
+    "univers2": "My Hero Academia",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Obi-Wan",
+    "univers1": "Star Wars",
+    "word2": "Kakashi",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Genos",
+    "univers1": "One Punch Man",
+    "word2": "War Machine",
+    "univers2": "Marvel",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Mob",
+    "univers1": "Mob Psycho 100",
+    "word2": "Tatsumaki",
+    "univers2": "One Punch Man",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Aang",
+    "univers1": "Avatar",
+    "word2": "Edward Elric",
+    "univers2": "Fullmetal Alchemist",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Thanos",
+    "univers1": "Marvel",
+    "word2": "Darkseid",
+    "univers2": "DC Comics",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Tortue Géniale",
+    "univers1": "Dragon Ball",
+    "word2": "Jiraya",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Catwoman",
+    "univers1": "DC Comics",
+    "word2": "Black Cat",
+    "univers2": "Marvel",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Doctor Strange",
+    "univers1": "Marvel",
+    "word2": "Doctor Doom",
+    "univers2": "Marvel",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Megatron",
+    "univers1": "Transformers",
+    "word2": "Ultron",
+    "univers2": "Marvel",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Nightwing",
+    "univers1": "DC Comics",
+    "word2": "Red Hood",
+    "univers2": "DC Comics",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Sasuke",
+    "univers1": "Naruto",
+    "word2": "Ichigo",
+    "univers2": "Bleach",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Nightwing",
+    "univers1": "DC Comics",
+    "word2": "Daredevil",
+    "univers2": "Marvel",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Optimus Prime",
+    "univers1": "Transformers",
+    "word2": "Gundam",
+    "univers2": "Gundam",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Amy Rose",
+    "univers1": "Sonic",
+    "word2": "Sakura",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Ryu",
+    "univers1": "Street Fighter",
+    "word2": "Jin",
+    "univers2": "Tekken",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Doctor Strange",
+    "univers1": "Marvel",
+    "word2": "Doctor Fate",
+    "univers2": "DC Comics",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Reed Richards",
+    "univers1": "Marvel",
+    "word2": "Luffy",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Hulk",
+    "univers1": "Marvel",
+    "word2": "Juggernaut",
+    "univers2": "Marvel",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Jotaro",
+    "univers1": "JoJo's Bizarre Adventure",
+    "word2": "Kenshiro",
+    "univers2": "Ken le Survivant",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Lara Croft",
+    "univers1": "Tomb Raider",
+    "word2": "Jill Valentine",
+    "univers2": "Resident Evil",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Naruto",
+    "univers1": "Naruto",
+    "word2": "Ichigo",
+    "univers2": "Bleach",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Dark Vador",
+    "univers1": "Star Wars",
+    "word2": "Magneto",
+    "univers2": "Marvel",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Sasuke",
+    "univers1": "Naruto",
+    "word2": "Kirua",
+    "univers2": "Hunter x Hunter",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Cloud",
+    "univers1": "Final Fantasy",
+    "word2": "Guts",
+    "univers2": "Berserk",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Elsa",
+    "univers1": "La Reine des neiges",
+    "word2": "Sub-Zero",
+    "univers2": "Mortal Kombat",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Trunks",
+    "univers1": "Dragon Ball",
+    "word2": "Silver",
+    "univers2": "Sonic",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Master Chief",
+    "univers1": "Halo",
+    "word2": "Boba Fett",
+    "univers2": "Star Wars",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Dark Vador",
+    "univers1": "Star Wars",
+    "word2": "Doctor Doom",
+    "univers2": "Marvel",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Yamcha",
+    "univers1": "Dragon Ball",
+    "word2": "Krilin",
+    "univers2": "Dragon Ball",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Vide Infini",
+    "univers1": "Jujutsu Kaisen",
+    "word2": "Massacre Sanglant",
+    "univers2": "Jujutsu Kaisen",
+    "category": "Technique"
+  },
+  {
+    "word1": "Super Ball",
+    "univers1": "Pokémon",
+    "word2": "Poké Ball",
+    "univers2": "Pokémon",
+    "category": "Objet"
+  },
+  {
+    "word1": "Shanks",
+    "univers1": "One Piece",
+    "word2": "Luffy",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Luffy",
+    "univers1": "One Piece",
+    "word2": "Gol D. Roger",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Shanks",
+    "univers1": "One Piece",
+    "word2": "Mihawk",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Boruto",
+    "univers1": "Naruto",
+    "word2": "Naruto Shippuden",
+    "univers2": "Naruto",
+    "category": "Manga"
+  },
+  {
+    "word1": "Hashirama",
+    "univers1": "Naruto",
+    "word2": "Madara",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Kamehameha",
+    "univers1": "Dragon Ball",
+    "word2": "Genkidama",
+    "univers2": "Dragon Ball",
+    "category": "Technique"
+  },
+  {
+    "word1": "Sukuna",
+    "univers1": "Jujutsu Kaisen",
+    "word2": "Jogo",
+    "univers2": "Jujutsu Kaisen",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Shigaraki",
+    "univers1": "My Hero Academia",
+    "word2": "Overhaul",
+    "univers2": "My Hero Academia",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Saitama",
+    "univers1": "One Punch Man",
+    "word2": "Genos",
+    "univers2": "One Punch Man",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Tatsumaki",
+    "univers1": "One Punch Man",
+    "word2": "Fubuki",
+    "univers2": "One Punch Man",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Reiner",
+    "univers1": "L'Attaque des Titans",
+    "word2": "Bertholdt",
+    "univers2": "L'Attaque des Titans",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Rengoku",
+    "univers1": "Demon Slayer",
+    "word2": "Tengen Uzui",
+    "univers2": "Demon Slayer",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Tengen Uzui",
+    "univers1": "Demon Slayer",
+    "word2": "Tengen",
+    "univers2": "Jujutsu Kaisen",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Chimère",
+    "univers1": "Fullmetal Alchemist",
+    "word2": "Homonculus",
+    "univers2": "Fullmetal Alchemist",
+    "category": "Créature"
+  },
+  {
+    "word1": "Death Note",
+    "univers1": "Death Note",
+    "word2": "L'Attaque des Titans",
+    "univers2": "L'Attaque des Titans",
+    "category": "Manga"
+  },
+  {
+    "word1": "Death Note",
+    "univers1": "Death Note",
+    "word2": "Bakuman",
+    "univers2": "Bakuman",
+    "category": "Manga"
+  },
+  {
+    "word1": "Bulma",
+    "univers1": "Dragon Ball",
+    "word2": "Chi-Chi",
+    "univers2": "Dragon Ball",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Bulma",
+    "univers1": "Dragon Ball",
+    "word2": "Shuri",
+    "univers2": "Marvel",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Kushina",
+    "univers1": "Naruto",
+    "word2": "Minato",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Jean",
+    "univers1": "L'Attaque des Titans",
+    "word2": "Connie",
+    "univers2": "L'Attaque des Titans",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Izuku",
+    "univers1": "My Hero Academia",
+    "word2": "Bakugo",
+    "univers2": "My Hero Academia",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Izuku",
+    "univers1": "My Hero Academia",
+    "word2": "Todoroki",
+    "univers2": "My Hero Academia",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Shigaraki",
+    "univers1": "My Hero Academia",
+    "word2": "All For One",
+    "univers2": "My Hero Academia",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Rasengan",
+    "univers1": "Naruto",
+    "word2": "Chidori",
+    "univers2": "Naruto",
+    "category": "Technique"
+  },
+  {
+    "word1": "Kyubi",
+    "univers1": "Naruto",
+    "word2": "Hachibi",
+    "univers2": "Naruto",
+    "category": "Créature"
+  },
+  {
+    "word1": "Naruto",
+    "univers1": "Naruto",
+    "word2": "Sasuke",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Yonko",
+    "univers1": "One Piece",
+    "word2": "Shichibukai",
+    "univers2": "One Piece",
+    "category": "Groupe"
+  },
+  {
+    "word1": "Chidori",
+    "univers1": "Naruto",
+    "word2": "Raikiri",
+    "univers2": "Naruto",
+    "category": "Technique"
+  },
+  {
+    "word1": "Trunks",
+    "univers1": "Dragon Ball",
+    "word2": "Goten",
+    "univers2": "Dragon Ball",
+    "category": "Personnage"
+  },
+  {
+    "word1": "SSJ God",
+    "univers1": "Dragon Ball",
+    "word2": "Super Saiyan 3",
+    "univers2": "Dragon Ball",
+    "category": "Technique"
+  },
+  {
+    "word1": "Uryu",
+    "univers1": "Bleach",
+    "word2": "Ichigo",
+    "univers2": "Bleach",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Near",
+    "univers1": "Death Note",
+    "word2": "L",
+    "univers2": "Death Note",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Near",
+    "univers1": "Death Note",
+    "word2": "Mello",
+    "univers2": "Death Note",
+    "category": "Personnage"
+  },
+  {
+    "word1": "L",
+    "univers1": "Death Note",
+    "word2": "Light",
+    "univers2": "Death Note",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Jiraya",
+    "univers1": "Naruto",
+    "word2": "Orochimaru",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Naruto",
+    "univers1": "Naruto",
+    "word2": "Gaara",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Douma",
+    "univers1": "Demon Slayer",
+    "word2": "Akaza",
+    "univers2": "Demon Slayer",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Sharingan",
+    "univers1": "Naruto",
+    "word2": "Byakugan",
+    "univers2": "Naruto",
+    "category": "Technique"
+  },
+  {
+    "word1": "Mikasa",
+    "univers1": "L'Attaque des Titans",
+    "word2": "Livaï",
+    "univers2": "L'Attaque des Titans",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Haki de l'Armement",
+    "univers1": "One Piece",
+    "word2": "Haki de l'Observation",
+    "univers2": "One Piece",
+    "category": "Technique"
+  },
+  {
+    "word1": "Natsu",
+    "univers1": "Fairy Tail",
+    "word2": "Lucy",
+    "univers2": "Fairy Tail",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Anbu",
+    "univers1": "Naruto",
+    "word2": "Akatsuki",
+    "univers2": "Naruto",
+    "category": "Groupe"
+  },
+  {
+    "word1": "Championnat du monde",
+    "univers1": "Dragon Ball",
+    "word2": "Tournoi du Pouvoir",
+    "univers2": "Dragon Ball",
+    "category": "Événement"
+  },
+  {
+    "word1": "Piccolo",
+    "univers1": "Dragon Ball",
+    "word2": "Gohan",
+    "univers2": "Dragon Ball",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Sabertooth",
+    "univers1": "Fairy Tail",
+    "word2": "Fairy Tail",
+    "univers2": "Fairy Tail",
+    "category": "Groupe"
+  },
+  {
+    "word1": "Orihime",
+    "univers1": "Bleach",
+    "word2": "Rukia",
+    "univers2": "Bleach",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Zamasu",
+    "univers1": "Dragon Ball",
+    "word2": "Black Goku",
+    "univers2": "Dragon Ball",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Sacha",
+    "univers1": "Pokémon",
+    "word2": "Ondine",
+    "univers2": "Pokémon",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Ondine",
+    "univers1": "Pokémon",
+    "word2": "Pierre",
+    "univers2": "Pokémon",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Ondine",
+    "univers1": "Pokémon",
+    "word2": "Flora",
+    "univers2": "Pokémon",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Onix",
+    "univers1": "Pokémon",
+    "word2": "Racaillou",
+    "univers2": "Pokémon",
+    "category": "Créature"
+  },
+  {
+    "word1": "Gohan",
+    "univers1": "Dragon Ball",
+    "word2": "Goku",
+    "univers2": "Dragon Ball",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Nekoma",
+    "univers1": "Haikyu!!",
+    "word2": "Karasuno",
+    "univers2": "Haikyu!!",
+    "category": "Groupe"
+  },
+  {
+    "word1": "All Might",
+    "univers1": "My Hero Academia",
+    "word2": "Saitama",
+    "univers2": "One Punch Man",
+    "category": "Personnage"
+  },
+  {
+    "word1": "San",
+    "univers1": "Ghibli",
+    "word2": "Ashitaka",
+    "univers2": "Ghibli",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Makima",
+    "univers1": "Chainsaw Man",
+    "word2": "Reze",
+    "univers2": "Chainsaw Man",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Kuroro",
+    "univers1": "Hunter x Hunter",
+    "word2": "Hisoka",
+    "univers2": "Hunter x Hunter",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Barbe Blanche",
+    "univers1": "One Piece",
+    "word2": "Shanks",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Barbe Blanche",
+    "univers1": "One Piece",
+    "word2": "Barbe Noire",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Hauru",
+    "univers1": "Ghibli",
+    "word2": "Sophie",
+    "univers2": "Ghibli",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Yuji",
+    "univers1": "Jujutsu Kaisen",
+    "word2": "Nobara",
+    "univers2": "Jujutsu Kaisen",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Nagato",
+    "univers1": "Naruto",
+    "word2": "Pain",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Gol D. Roger",
+    "univers1": "One Piece",
+    "word2": "Barbe Blanche",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Gojo",
+    "univers1": "Jujutsu Kaisen",
+    "word2": "Nanami",
+    "univers2": "Jujutsu Kaisen",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Beru",
+    "univers1": "Solo Leveling",
+    "word2": "Meruem",
+    "univers2": "Hunter x Hunter",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Yuji",
+    "univers1": "Jujutsu Kaisen",
+    "word2": "Yuta",
+    "univers2": "Jujutsu Kaisen",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Yuji",
+    "univers1": "Jujutsu Kaisen",
+    "word2": "Megumi",
+    "univers2": "Jujutsu Kaisen",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Mera Mera",
+    "univers1": "One Piece",
+    "word2": "Gomu Gomu",
+    "univers2": "One Piece",
+    "category": "Objet"
+  },
+  {
+    "word1": "Inosuke",
+    "univers1": "Demon Slayer",
+    "word2": "Tanjiro",
+    "univers2": "Demon Slayer",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Zoro",
+    "univers1": "One Piece",
+    "word2": "Livaï",
+    "univers2": "L'Attaque des Titans",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Mikasa",
+    "univers1": "L'Attaque des Titans",
+    "word2": "Annie",
+    "univers2": "L'Attaque des Titans",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Crocodile",
+    "univers1": "One Piece",
+    "word2": "L'Homme-Sable",
+    "univers2": "Marvel",
+    "category": "Personnage"
+  },
+  {
+    "word1": "SSJ God",
+    "univers1": "Dragon Ball",
+    "word2": "SSJ Blue",
+    "univers2": "Dragon Ball",
+    "category": "Technique"
+  },
+  {
+    "word1": "Electro",
+    "univers1": "Marvel",
+    "word2": "Kirua",
+    "univers2": "Hunter x Hunter",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Super Saiyan",
+    "univers1": "Dragon Ball",
+    "word2": "SSJ2",
+    "univers2": "Dragon Ball",
+    "category": "Technique"
+  },
+  {
+    "word1": "Kakashi",
+    "univers1": "Naruto",
+    "word2": "Gojo",
+    "univers2": "Jujutsu Kaisen",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Yor",
+    "univers1": "Spy x Family",
+    "word2": "Loid",
+    "univers2": "Spy x Family",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Ace",
+    "univers1": "One Piece",
+    "word2": "Luffy",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Light",
+    "univers1": "Death Note",
+    "word2": "Lelouch",
+    "univers2": "Code Geass",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Eren",
+    "univers1": "L'Attaque des Titans",
+    "word2": "Reiner",
+    "univers2": "L'Attaque des Titans",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Marine",
+    "univers1": "One Piece",
+    "word2": "Shichibukai",
+    "univers2": "One Piece",
+    "category": "Groupe"
+  },
+  {
+    "word1": "Kageyama",
+    "univers1": "Haikyu!!",
+    "word2": "Hinata",
+    "univers2": "Haikyu!!",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Armin",
+    "univers1": "L'Attaque des Titans",
+    "word2": "Eren",
+    "univers2": "L'Attaque des Titans",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Aizawa",
+    "univers1": "My Hero Academia",
+    "word2": "Present Mic",
+    "univers2": "My Hero Academia",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Porte de la Vérité",
+    "univers1": "Fullmetal Alchemist",
+    "word2": "Pierre Philosophale",
+    "univers2": "Fullmetal Alchemist",
+    "category": "Objet"
+  },
+  {
+    "word1": "Uraraka",
+    "univers1": "My Hero Academia",
+    "word2": "Froppy",
+    "univers2": "My Hero Academia",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Mew",
+    "univers1": "Pokémon",
+    "word2": "Mewtwo",
+    "univers2": "Pokémon",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Naruto",
+    "univers1": "Naruto",
+    "word2": "Izuku",
+    "univers2": "My Hero Academia",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Mai",
+    "univers1": "Jujutsu Kaisen",
+    "word2": "Maki",
+    "univers2": "Jujutsu Kaisen",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Chimera Ants",
+    "univers1": "Hunter x Hunter",
+    "word2": "Brigade Fantôme",
+    "univers2": "Hunter x Hunter",
+    "category": "Groupe"
+  },
+  {
+    "word1": "Beerus",
+    "univers1": "Dragon Ball",
+    "word2": "Whis",
+    "univers2": "Dragon Ball",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Sasuke",
+    "univers1": "Naruto",
+    "word2": "Vegeta",
+    "univers2": "Dragon Ball",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Renji",
+    "univers1": "Bleach",
+    "word2": "Byakuya",
+    "univers2": "Bleach",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Rengoku",
+    "univers1": "Demon Slayer",
+    "word2": "Giyu",
+    "univers2": "Demon Slayer",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Renji",
+    "univers1": "Bleach",
+    "word2": "Ichigo",
+    "univers2": "Bleach",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Robin",
+    "univers1": "One Piece",
+    "word2": "Nami",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Robin",
+    "univers1": "One Piece",
+    "word2": "Boa Hancock",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Nami",
+    "univers1": "One Piece",
+    "word2": "Nobara",
+    "univers2": "Jujutsu Kaisen",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Nami",
+    "univers1": "One Piece",
+    "word2": "Ondine",
+    "univers2": "Pokémon",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Évoli",
+    "univers1": "Pokémon",
+    "word2": "Pikachu",
+    "univers2": "Pokémon",
+    "category": "Créature"
+  },
+  {
+    "word1": "Pikachu",
+    "univers1": "Pokémon",
+    "word2": "Pompompurin",
+    "univers2": "Hello Kitty",
+    "category": "Créature"
+  },
+  {
+    "word1": "Zenitsu",
+    "univers1": "Demon Slayer",
+    "word2": "Inosuke",
+    "univers2": "Demon Slayer",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Kabuto",
+    "univers1": "Naruto",
+    "word2": "Orochimaru",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Bataillon d'exploration",
+    "univers1": "L'Attaque des Titans",
+    "word2": "Garnison",
+    "univers2": "L'Attaque des Titans",
+    "category": "Groupe"
+  },
+  {
+    "word1": "Nezuko",
+    "univers1": "Demon Slayer",
+    "word2": "Tanjiro",
+    "univers2": "Demon Slayer",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Ultra Instinct",
+    "univers1": "Dragon Ball",
+    "word2": "Gear 5",
+    "univers2": "One Piece",
+    "category": "Technique"
+  },
+  {
+    "word1": "Luffy Gear 5",
+    "univers1": "One Piece",
+    "word2": "Popeye",
+    "univers2": "Popeye",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Aincrad",
+    "univers1": "Sword Art Online",
+    "word2": "Alfheim",
+    "univers2": "Sword Art Online",
+    "category": "Lieu"
+  },
+  {
+    "word1": "Saiyans",
+    "univers1": "Dragon Ball",
+    "word2": "Namekiens",
+    "univers2": "Dragon Ball",
+    "category": "Groupe"
+  },
+  {
+    "word1": "Gildarts",
+    "univers1": "Fairy Tail",
+    "word2": "Shanks",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Jujutsu Kaisen",
+    "univers1": "Jujutsu Kaisen",
+    "word2": "Bleach",
+    "univers2": "Bleach",
+    "category": "Manga"
+  },
+  {
+    "word1": "Jujutsu Kaisen",
+    "univers1": "Jujutsu Kaisen",
+    "word2": "Demon Slayer",
+    "univers2": "Demon Slayer",
+    "category": "Manga"
+  },
+  {
+    "word1": "Tsunade",
+    "univers1": "Naruto",
+    "word2": "Jiraya",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Tsunade",
+    "univers1": "Naruto",
+    "word2": "Kaguya",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Kurapika",
+    "univers1": "Hunter x Hunter",
+    "word2": "Leorio",
+    "univers2": "Hunter x Hunter",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Kakashi",
+    "univers1": "Naruto",
+    "word2": "Gaï",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Haku",
+    "univers1": "Ghibli",
+    "word2": "Chihiro",
+    "univers2": "Ghibli",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Zangetsu",
+    "univers1": "Bleach",
+    "word2": "Senbonzakura",
+    "univers2": "Bleach",
+    "category": "Objet"
+  },
+  {
+    "word1": "One Piece",
+    "univers1": "One Piece",
+    "word2": "Ponéglyphe",
+    "univers2": "One Piece",
+    "category": "Objet"
+  },
+  {
+    "word1": "Dracaufeu",
+    "univers1": "Pokémon",
+    "word2": "Tortank",
+    "univers2": "Pokémon",
+    "category": "Créature"
+  },
+  {
+    "word1": "Tortank",
+    "univers1": "Pokémon",
+    "word2": "Florizarre",
+    "univers2": "Pokémon",
+    "category": "Créature"
+  },
+  {
+    "word1": "Dracaufeu",
+    "univers1": "Pokémon",
+    "word2": "Florizarre",
+    "univers2": "Pokémon",
+    "category": "Créature"
+  },
+  {
+    "word1": "SSJ Blue",
+    "univers1": "Dragon Ball",
+    "word2": "Ultra Instinct",
+    "univers2": "Dragon Ball",
+    "category": "Technique"
+  },
+  {
+    "word1": "Kenpachi",
+    "univers1": "Bleach",
+    "word2": "Byakuya",
+    "univers2": "Bleach",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Meruem",
+    "univers1": "Hunter x Hunter",
+    "word2": "Cell",
+    "univers2": "Dragon Ball",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Pochita",
+    "univers1": "Chainsaw Man",
+    "word2": "Power",
+    "univers2": "Chainsaw Man",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Bakugo",
+    "univers1": "My Hero Academia",
+    "word2": "Deidara",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Kisame",
+    "univers1": "Naruto",
+    "word2": "Requin",
+    "univers2": "Foot 2 Rue",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Détective Pikachu",
+    "univers1": "Pokémon",
+    "word2": "Sherlock Holmes",
+    "univers2": "Sherlock Holmes",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Dialga",
+    "univers1": "Pokémon",
+    "word2": "Palkia",
+    "univers2": "Pokémon",
+    "category": "Créature"
+  },
+  {
+    "word1": "Cell",
+    "univers1": "Dragon Ball",
+    "word2": "Mewtwo",
+    "univers2": "Pokémon",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Hisoka",
+    "univers1": "Hunter x Hunter",
+    "word2": "Orochimaru",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Vegeto",
+    "univers1": "Dragon Ball",
+    "word2": "Gogeta",
+    "univers2": "Dragon Ball",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Netero",
+    "univers1": "Hunter x Hunter",
+    "word2": "Hashirama",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Rock Lee",
+    "univers1": "Naruto",
+    "word2": "Gaï",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Cartman",
+    "univers1": "South Park",
+    "word2": "Bart Simpson",
+    "univers2": "Les Simpson",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Carapuce",
+    "univers1": "Pokémon",
+    "word2": "Tortues Ninja",
+    "univers2": "Les Tortues Ninja",
+    "category": "Autre"
+  },
+  {
+    "word1": "Razmo",
+    "univers1": "Ratz",
+    "word2": "Rapido",
+    "univers2": "Ratz",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Saitama",
+    "univers1": "One Punch Man",
+    "word2": "Mr. Propre",
+    "univers2": "Publicité",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Tom et Jerry",
+    "univers1": "Tom et Jerry",
+    "word2": "Titi et Grosminet",
+    "univers2": "Looney Tunes",
+    "category": "Groupe"
+  },
+  {
+    "word1": "Muzan",
+    "univers1": "Demon Slayer",
+    "word2": "Dracula",
+    "univers2": "Dracula",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Escanor",
+    "univers1": "Seven Deadly Sins",
+    "word2": "Superman",
+    "univers2": "DC Comics",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Superman",
+    "univers1": "DC Comics",
+    "word2": "Batman",
+    "univers2": "DC Comics",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Raiponce",
+    "univers1": "Disney",
+    "word2": "Goku SSJ3",
+    "univers2": "Dragon Ball",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Thanos",
+    "univers1": "Marvel",
+    "word2": "Beerus",
+    "univers2": "Dragon Ball",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Champa",
+    "univers1": "Dragon Ball",
+    "word2": "Beerus",
+    "univers2": "Dragon Ball",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Whis",
+    "univers1": "Dragon Ball",
+    "word2": "Daishinkan",
+    "univers2": "Dragon Ball",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Shadow",
+    "univers1": "Sonic",
+    "word2": "Sasuke",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Poké Ball",
+    "univers1": "Pokémon",
+    "word2": "Dragon Ball",
+    "univers2": "Dragon Ball",
+    "category": "Objet"
+  },
+  {
+    "word1": "Kirby",
+    "univers1": "Kirby",
+    "word2": "Rondoudou",
+    "univers2": "Pokémon",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Joker",
+    "univers1": "DC Comics",
+    "word2": "Hisoka",
+    "univers2": "Hunter x Hunter",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Avengers",
+    "univers1": "Marvel",
+    "word2": "Piliers",
+    "univers2": "Demon Slayer",
+    "category": "Groupe"
+  },
+  {
+    "word1": "Majin Buu",
+    "univers1": "Dragon Ball",
+    "word2": "Patrick",
+    "univers2": "Bob l'éponge",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Aang",
+    "univers1": "Avatar",
+    "word2": "Krilin",
+    "univers2": "Dragon Ball",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Shrek",
+    "univers1": "Shrek",
+    "word2": "Piccolo",
+    "univers2": "Dragon Ball",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Superman",
+    "univers1": "DC Comics",
+    "word2": "All Might",
+    "univers2": "My Hero Academia",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Freezer",
+    "univers1": "Dragon Ball",
+    "word2": "Cooler",
+    "univers2": "Dragon Ball",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Sabo",
+    "univers1": "One Piece",
+    "word2": "Ace",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Choji",
+    "univers1": "Naruto",
+    "word2": "Obélix",
+    "univers2": "Astérix",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Tanjiro",
+    "univers1": "Demon Slayer",
+    "word2": "Yoriichi",
+    "univers2": "Demon Slayer",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Loki",
+    "univers1": "Marvel",
+    "word2": "Thor",
+    "univers2": "Marvel",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Rin",
+    "univers1": "Blue Lock",
+    "word2": "Isagi",
+    "univers2": "Blue Lock",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Tobirama",
+    "univers1": "Naruto",
+    "word2": "Hashirama",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Historia",
+    "univers1": "L'Attaque des Titans",
+    "word2": "Annie",
+    "univers2": "L'Attaque des Titans",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Kaido",
+    "univers1": "One Piece",
+    "word2": "Shenron",
+    "univers2": "Dragon Ball",
+    "category": "Créature"
+  },
+  {
+    "word1": "Rocks D. Xebec",
+    "univers1": "One Piece",
+    "word2": "Barbe Noire",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Zoro",
+    "univers1": "One Piece",
+    "word2": "Ryuma",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Shenron",
+    "univers1": "Dragon Ball",
+    "word2": "Krokmou",
+    "univers2": "Dragons",
+    "category": "Créature"
+  },
+  {
+    "word1": "Ban",
+    "univers1": "Seven Deadly Sins",
+    "word2": "Hidan",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Kyubi",
+    "univers1": "Naruto",
+    "word2": "Chipeur",
+    "univers2": "Dora l'exploratrice",
+    "category": "Personnage"
+  },
+  {
+    "word1": "D'Artagnan",
+    "univers1": "Les Trois Mousquetaires",
+    "word2": "Mihawk",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Sharingan",
+    "univers1": "Naruto",
+    "word2": "Mangekyou",
+    "univers2": "Naruto",
+    "category": "Technique"
+  },
+  {
+    "word1": "Sasori",
+    "univers1": "Naruto",
+    "word2": "Doflamingo",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Magneto",
+    "univers1": "Marvel",
+    "word2": "Kidd",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Yuji",
+    "univers1": "Jujutsu Kaisen",
+    "word2": "Sukuna",
+    "univers2": "Jujutsu Kaisen",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Rasen Shuriken",
+    "univers1": "Naruto",
+    "word2": "Rasengan",
+    "univers2": "Naruto",
+    "category": "Technique"
+  },
+  {
+    "word1": "Peter Parker",
+    "univers1": "Marvel",
+    "word2": "Miles Morales",
+    "univers2": "Marvel",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Usopp",
+    "univers1": "One Piece",
+    "word2": "Sogeking",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Momo",
+    "univers1": "One Piece",
+    "word2": "Kaido",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Nekomamushi",
+    "univers1": "One Piece",
+    "word2": "Chat Potté",
+    "univers2": "Shrek",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Maki",
+    "univers1": "Jujutsu Kaisen",
+    "word2": "Toji",
+    "univers2": "Jujutsu Kaisen",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Aokiji",
+    "univers1": "One Piece",
+    "word2": "Brook",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Jubidara",
+    "univers1": "Naruto",
+    "word2": "Jubito",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Muzan",
+    "univers1": "Demon Slayer",
+    "word2": "Imu",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Amaterasu",
+    "univers1": "Naruto",
+    "word2": "Katon",
+    "univers2": "Naruto",
+    "category": "Technique"
+  },
+  {
+    "word1": "Rinnegan",
+    "univers1": "Naruto",
+    "word2": "Sharingan",
+    "univers2": "Naruto",
+    "category": "Technique"
+  },
+  {
+    "word1": "Obito",
+    "univers1": "Naruto",
+    "word2": "Pain",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Hashirama",
+    "univers1": "Naruto",
+    "word2": "Groot",
+    "univers2": "Marvel",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Big Mom",
+    "univers1": "One Piece",
+    "word2": "Big Mama",
+    "univers2": "Big Mamma",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Deadpool",
+    "univers1": "Marvel",
+    "word2": "Spider-Man",
+    "univers2": "Marvel",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Détective Conan",
+    "univers1": "Détective Conan",
+    "word2": "L",
+    "univers2": "Death Note",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Shiraoshi",
+    "univers1": "One Piece",
+    "word2": "Ariel",
+    "univers2": "Disney",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Ban",
+    "univers1": "Seven Deadly Sins",
+    "word2": "Hisoka",
+    "univers2": "Hunter x Hunter",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Zenitsu",
+    "univers1": "Demon Slayer",
+    "word2": "Pikachu",
+    "univers2": "Pokémon",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Ener",
+    "univers1": "One Piece",
+    "word2": "Luxus",
+    "univers2": "Fairy Tail",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Solo Leveling",
+    "univers1": "Solo Leveling",
+    "word2": "Hunter x Hunter",
+    "univers2": "Hunter x Hunter",
+    "category": "Manga"
+  },
+  {
+    "word1": "Lisière du supplice",
+    "univers1": "Jujutsu Kaisen",
+    "word2": "Poké Ball",
+    "univers2": "Pokémon",
+    "category": "Objet"
+  },
+  {
+    "word1": "Système",
+    "univers1": "Solo Leveling",
+    "word2": "Omnitrix",
+    "univers2": "Ben 10",
+    "category": "Objet"
+  },
+  {
+    "word1": "Son Goku",
+    "univers1": "Dragon Ball",
+    "word2": "Sengoku",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Onizuka",
+    "univers1": "GTO",
+    "word2": "Koro Sensei",
+    "univers2": "Assassination Classroom",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Ronflex",
+    "univers1": "Pokémon",
+    "word2": "Totoro",
+    "univers2": "Ghibli",
+    "category": "Créature"
+  },
+  {
+    "word1": "Loki",
+    "univers1": "One Piece",
+    "word2": "Loki",
+    "univers2": "Marvel",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Nika",
+    "univers1": "One Piece",
+    "word2": "Escanor",
+    "univers2": "Seven Deadly Sins",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Rayquaza",
+    "univers1": "Pokémon",
+    "word2": "Shenron",
+    "univers2": "Dragon Ball",
+    "category": "Créature"
+  },
+  {
+    "word1": "Higuruma",
+    "univers1": "Jujutsu Kaisen",
+    "word2": "Saul Goodman",
+    "univers2": "Breaking Bad",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Gyomei",
+    "univers1": "Demon Slayer",
+    "word2": "Fujitora",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Tengen",
+    "univers1": "Demon Slayer",
+    "word2": "Kakashi",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Kaido",
+    "univers1": "One Piece",
+    "word2": "Oars",
+    "univers2": "One Piece",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Roulettes Rider",
+    "univers1": "One Punch Man",
+    "word2": "Yamcha",
+    "univers2": "Dragon Ball",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Buzz l'Éclair",
+    "univers1": "Toy Story",
+    "word2": "Woody",
+    "univers2": "Toy Story",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Asta",
+    "univers1": "Black Clover",
+    "word2": "Naruto",
+    "univers2": "Naruto",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Kyubi",
+    "univers1": "Naruto",
+    "word2": "Feunard",
+    "univers2": "Pokémon",
+    "category": "Créature"
+  },
+  {
+    "word1": "Tatsumaki",
+    "univers1": "One Punch Man",
+    "word2": "Alakazam",
+    "univers2": "Pokémon",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Sasuke",
+    "univers1": "Naruto",
+    "word2": "Darkrai",
+    "univers2": "Pokémon",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Hawkeye",
+    "univers1": "Marvel",
+    "word2": "Robin des Bois",
+    "univers2": "Robin des Bois",
+    "category": "Personnage"
+  },
+  {
+    "word1": "Pompompurin",
+    "univers1": "Hello Kitty",
+    "word2": "Pohm",
+    "univers2": "Pokémon",
+    "category": "Créature"
+  },
+  {
+    "word1": "Casper",
+    "univers1": "Casper",
+    "word2": "Ectoplasma",
+    "univers2": "Pokémon",
+    "category": "Personnage"
+  }
+]
