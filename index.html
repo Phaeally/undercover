@@ -458,12 +458,16 @@ const inviteUrl = roomCode => {
 function sanitizePairs(raw) {
   if (!Array.isArray(raw)) return [];
   return raw
-    .map(item => ({
-      word1: String(item?.word1 ?? "").trim(),
-      word2: String(item?.word2 ?? "").trim(),
-      category: String(item?.category ?? "Divers").trim() || "Divers",
-      univers: String(item?.univers ?? "").trim()
-    }))
+    .map(item => {
+      const legacy = String(item?.univers ?? "").trim();
+      return {
+        word1: String(item?.word1 ?? "").trim(),
+        word2: String(item?.word2 ?? "").trim(),
+        category: String(item?.category ?? "Divers").trim() || "Divers",
+        univers1: String(item?.univers1 ?? legacy).trim(),
+        univers2: String(item?.univers2 ?? legacy).trim()
+      };
+    })
     .filter(p => p.word1 && p.word2);
 }
 function loadCustomPairs() {
@@ -810,18 +814,26 @@ function start(){
   if (ids.length < 3 || ids.length - nu - nw <= nu + nw) return alert("Il faut au moins 3 joueurs et une majorité de civils.");
 
   const pair = activePool[Math.floor(Math.random() * activePool.length)];
-  const [civil, under] = shuffle([pair.word1, pair.word2]);
+  const [civilEntry, underEntry] = shuffle([
+    { word: pair.word1, univers: pair.univers1 },
+    { word: pair.word2, univers: pair.univers2 }
+  ]);
   const roles = shuffle(ids.map((_,i) => i < nu ? "Undercover" : i < nu+nw ? "Mr. White" : "Civil"));
   const deck = {}, byCard = {};
   roles.forEach((r,i) => {
     byCard["c"+i] = r;
     deck["c"+i] = r === "Civil"
-      ? { word: civil, univers: pair.univers }
+      ? civilEntry
       : r === "Undercover"
-        ? { word: under, univers: pair.univers }
+        ? underEntry
         : { word: "", univers: "" };
   });
-  save({...wipe, deck, hostData:{roles:byCard, civil, under}, state:{phase:"draw", game:Date.now(), ids, order:shuffle([...ids])}});
+  save({
+    ...wipe,
+    deck,
+    hostData: { roles: byCard, civil: civilEntry.word, under: underEntry.word },
+    state: { phase: "draw", game: Date.now(), ids, order: shuffle([...ids]) }
+  });
 }
 const secret = async () => (await get(path("hostData"))).val();
 
