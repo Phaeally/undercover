@@ -635,6 +635,14 @@ function render(){
   const s = data.state, players = data.players;
   if (s === null) return exit(false);
   if (!s || !players) return;
+    if (!players[uid]) {
+    stops.forEach(x => x());
+    onDisconnect(path("players/" + uid)).cancel();
+    sessionStorage.removeItem("code");
+    alert("Tu as été exclu.e du salon.");
+    location.replace(location.pathname);
+    return;
+  }
 
   const roundKey = `${s.phase}:${s.round || 0}:${s.game || 0}`;
   if (roundKey !== lastRoundKey) {
@@ -660,7 +668,7 @@ function render(){
     h = `<p class="sub-meta">Code du salon</p><div class="code">${code}</div>
       <ul>${Object.keys(players).map(id => {
         const online = players[id]?.online !== false;
-        return `<li class="${online ? "" : "out"}"><span>${name(id)}</span><span style="color:var(--mut);font-size:.7rem">${online ? "CONNECTÉ" : "PARTI"}</span></li>`;
+        return `<li class="${online ? "" : "out"}"><span>${name(id)}</span><span style="color:var(--mut);font-size:.7rem">${online ? "CONNECTÉ" : "PARTI"} ${isHost && id !== uid ? `<button class="alt sm" data-kick="${esc(id)}">Exclure</button>` : ""}</span></li>`;
       }).join("")}</ul>`;
 
     if (isHost) {
@@ -798,6 +806,11 @@ function bind(){
     update(ref(db, `rooms/${code}`), {["cards/"+b.dataset.card]:uid, ["picked/"+uid]:b.dataset.card})
       .catch(() => alert("Carte déjà prise, choisis-en une autre.")));
   app.querySelectorAll("[data-choice]").forEach(b => b.onclick = () => { choice = b.dataset.choice; last = ""; render(); });
+  app.querySelectorAll("[data-kick]").forEach(b => b.onclick = () => {
+    const id = b.dataset.kick;
+    if (confirm(`Exclure ${data.players[id]?.name || "ce joueur"} ?`))
+      set(path("players/" + id), null).catch(e => alert("Erreur : " + e.message));
+  });
   on("start", start);
   on("seen", () => save({["ready/"+uid]:true}));
   on("tovote", () => { choice = null; save(resetRoundVotes({ "state/phase": "vote" })); });
