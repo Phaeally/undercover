@@ -405,7 +405,7 @@ const themeMeta = document.getElementById("theme-color-meta");
 const applyTheme = t => {
   document.documentElement.setAttribute("data-theme", t);
   localStorage.setItem("uc-theme", t);
-  themeBtn.textContent = t === "dark" ? "☀ Papier" : "☾ Sombre";
+  themeBtn.textContent = t === "dark" ? "☀ Flashbang" : "☾ Sombre";
   if (themeMeta) themeMeta.content = t === "dark" ? "#0c0c0c" : "#f4f2ed";
 };
 applyTheme(localStorage.getItem("uc-theme") === "light" ? "light" : "dark");
