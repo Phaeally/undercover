@@ -633,6 +633,7 @@ function renderCategoriesTab() {
 
 function render(){
   const s = data.state, players = data.players;
+  if (s === null) return exit(false);
   if (!s || !players) return;
 
   const roundKey = `${s.phase}:${s.round || 0}:${s.game || 0}`;
@@ -702,16 +703,16 @@ function render(){
     if (isHost) h += `<button class="alt" id="force">Forcer le décompte</button>`;
   } else if (s.phase === "result") {
     h = `<h2>${s.eliminated ? name(s.eliminated)+" est éliminé.e" : "Égalité — nouveau vote"}</h2>
-      <ul>${(s.tally || []).map(([id,n]) => `<li class="${id===s.eliminated?"top":""}"><span>${name(id)}</span><span>${n} vote(s)</span></li>`).join("")}</ul>`
+      <ul>${(s.tally || []).map(([id,n]) => `<li class="${id===s.eliminated?"top":""}"><span>${name(id)}</span><span>${esc(n)} vote(s)</span></li>`).join("")}</ul>`
       + host(`<button id="next">Continuer</button>`);
   } else if (s.phase === "reveal") {
-    h = `<h2 class="flip">${name(s.eliminated)} ${s.role === "Civil" ? "n’était pas un imposteur" : "était un imposteur : "+s.role}</h2>`;
+    h = `<h2 class="flip">${name(s.eliminated)} ${s.role === "Civil" ? "n’était pas un imposteur" : "était un imposteur : "+esc(s.role)}</h2>`;
     if (s.role === "Mr. White" && s.eliminated === uid) h += `<input id="guess" placeholder="Le mot des civils ?"><button id="send">Proposer</button>`;
     if (s.role === "Mr. White" && data.guess) h += `<p>Proposition : ${esc(data.guess)}</p>`;
     h += host(`<button id="after">Continuer</button>`);
   } else if (s.phase === "end") {
     h = `<h2>${esc(s.winner)}</h2><div class="grid">${[...(s.ids || [])].sort((a,b) => rank(s.roles[a]) - rank(s.roles[b])).map((id,i) =>
-      `<div class="card flip ${s.roles[id]==="Civil"?"":"bad"}" style="animation-delay:${i*.2}s"><small>${name(id)}</small><span>${esc(s.words?.[id] || "")}</span><small>${s.roles[id]}</small></div>`).join("")}</div>`
+      `<div class="card flip ${s.roles[id]==="Civil"?"":"bad"}" style="animation-delay:${i*.2}s"><small>${name(id)}</small><span>${esc(s.words?.[id] || "")}</span><small>${esc(s.roles[id])}</small></div>`).join("")}</div>`
       + host(`<button id="replay">Rejouer avec la même équipe</button>`);
   }
   h += `<button class="alt" id="leave">Quitter</button>`;
@@ -800,14 +801,22 @@ function bind(){
   on("send", () => save({guess: $("guess").value.trim()}));
   on("after", after);
   on("replay", () => save({state:{phase:"lobby"}, ...wipe}));
-  on("leave", async () => {
-    stops.forEach(x => x());
-    await update(path("players/" + uid), { online: false, lastSeen: Date.now() });
-    sessionStorage.removeItem("code");
-    location.reload();
+    on("leave", () => {
+    if (isHost && !confirm("Fermer le salon pour tout le monde ?")) return;
+    exit(isHost);
   });
 }
-
+  
+async function exit(deleteRoom){
+  stops.forEach(x => x());
+  const me = path("players/" + uid);
+  await onDisconnect(me).cancel();
+  if (deleteRoom) await set(ref(db, `rooms/${code}`), null);
+  else if (data.state) await update(me, { online: false, lastSeen: Date.now() });
+  sessionStorage.removeItem("code");
+  location.replace(location.pathname);
+}
+  
 const wipe = {
   picked: null, ready: null, voted: null,
   votes: null, guess: null, deck: null, hostData: null
