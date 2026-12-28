@@ -379,7 +379,7 @@
   <div class="topbar">
     <span class="badge-live">Dossier #UC-04</span>
     <div class="topbar-right">
-      <button type="button" class="icon-btn" id="themeToggle">☀ Papier</button>
+      <button type="button" class="icon-btn" id="themeToggle">☀ Flashbang</button>
       <details id="gear" hidden>
         <summary aria-label="Réglages">Menu</summary>
         <div id="panel"></div>
@@ -389,10 +389,10 @@
 
   <header class="hero">
     <h1>Undercover</h1>
-    <p class="sub-meta">Accès restreint — Protocole d’infiltration</p>
+    <p class="sub-meta">Accès restreint — Cassez pas le site svp</p>
   </header>
 
-  <div id="app">Chargement du dossier…</div>
+  <div id="app">Chargement…</div>
 </main>
 
 <script type="module">
@@ -681,7 +681,7 @@ function render(){
   } else if (!playing) {
     h = `<p class="wait">Une partie est en cours. Tu joueras à la suivante.</p>`;
   } else if (s.phase === "draw") {
-    if (!mine) h = `<h2>Choisis un dossier</h2><div class="grid">${s.ids.map((_,i) => "c"+i)
+    if (!mine) h = `<h2>Choisis une carte</h2><div class="grid">${s.ids.map((_,i) => "c"+i)
       .filter(c => !data.cards?.[c]).map(c => `<button class="card" data-card="${c}">?</button>`).join("")}</div>`;
     else if (!ready[uid]) h = `<h2>Ton mot secret</h2>${wordCardHtml}<button id="seen">J’ai mémorisé</button>`;
     else h = `<h2>En attente des agents</h2><ul>${s.ids.map(id =>
