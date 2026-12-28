@@ -709,7 +709,7 @@ function render(){
     h = `<h2 class="flip">${name(s.eliminated)} ${s.role === "Civil" ? "n’était pas un imposteur" : "était un imposteur : "+esc(s.role)}</h2>`;
     if (s.role === "Mr. White" && s.eliminated === uid) h += `<input id="guess" placeholder="Le mot des civils ?"><button id="send">Proposer</button>`;
     if (s.role === "Mr. White" && data.guess) h += `<p>Proposition : ${esc(data.guess)}</p>`;
-    h += host(`<button id="after">Continuer</button>`);
+        if (s.role === "Mr. White") h += host(`<button id="after">Continuer</button>`);
   } else if (s.phase === "end") {
     h = `<h2>${esc(s.winner)}</h2><div class="grid">${[...(s.ids || [])].sort((a,b) => rank(s.roles[a]) - rank(s.roles[b])).map((id,i) =>
       `<div class="card flip ${s.roles[id]==="Civil"?"":"bad"}" style="animation-delay:${i*.2}s"><small>${name(id)}</small><span>${esc(s.words?.[id] || "")}</span><small>${esc(s.roles[id])}</small></div>`).join("")}</div>`
@@ -746,6 +746,12 @@ function render(){
     dock.append(...app.querySelectorAll(".wait,#start,#tovote,#force,#next,#after,#replay,#leave"));
     app.append(dock);
     bind();
+  }
+  if (isHost && s.phase === "reveal" && (s.role !== "Mr. White" || data.guess) && data.autoKey !== s.round) {
+    data.autoKey = s.round;
+    setTimeout(() => {
+      if (data.state?.phase === "reveal" && data.state.round === s.round) after();
+    }, 1500);
   }
   if (isHost && !busy) {
     if (s.phase === "draw" && (s.ids || []).length > 0 && s.ids.every(id => ready[id])) toWords();
